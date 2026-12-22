@@ -4,80 +4,85 @@ export default function ArrayView2D({ step }) {
   if (!step || !step.array) return null;
 
   const { array, comparing = [], sorted = [], found = null } = step;
+  const isSearch = "found" in step;
   const max = Math.max(...array.map((n) => Math.abs(n)), 1);
 
   const getBarStyle = (idx) => {
     if (found === idx) {
       return {
-        bg: "bg-gradient-to-t from-emerald-500 to-green-300 ring-2 ring-emerald-300 shadow-[0_0_20px_rgba(52,211,153,0.8)]",
-        text: "text-emerald-300",
-        badge: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+        bg: "bg-[#7C3AED]",
+        text: "text-[#7C3AED]",
+        badge: "bg-[#7C3AED]/10 text-[#7C3AED] border-[#7C3AED]/30",
       };
     }
     if (comparing.includes(idx)) {
       return {
-        bg: "bg-gradient-to-t from-amber-500 to-yellow-300 shadow-[0_0_18px_rgba(250,204,21,0.7)] animate-pulse",
-        text: "text-amber-300",
-        badge: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+        bg: "bg-[#EA580C]",
+        text: "text-[#EA580C]",
+        badge: "bg-[#EA580C]/10 text-[#EA580C] border-[#EA580C]/30",
       };
     }
     if (sorted.includes(idx)) {
       return {
-        bg: "bg-gradient-to-t from-teal-500 to-emerald-400 shadow-[0_0_12px_rgba(45,212,191,0.4)]",
-        text: "text-teal-300",
-        badge: "bg-teal-500/20 text-teal-300 border-teal-500/40",
+        bg: "bg-[#16A34A]",
+        text: "text-[#16A34A]",
+        badge: "bg-[#16A34A]/10 text-[#16A34A] border-[#16A34A]/30",
       };
     }
     return {
-      bg: "bg-gradient-to-t from-indigo-600 via-blue-600 to-cyan-400 shadow-[0_0_10px_rgba(99,102,241,0.25)] hover:brightness-110",
-      text: "text-slate-300",
-      badge: "bg-slate-800 text-slate-400 border-slate-700",
+      bg: "bg-[#5C728A]",
+      text: "text-[#1C1C1A]",
+      badge: "bg-[#F7F7F5] text-[#575752] border-[#DDDDD8]",
     };
   };
 
   return (
-    <div className="w-full flex flex-col items-center justify-between p-4">
+    <div className="w-full flex flex-col items-center justify-between p-2">
       {/* Visual Legend */}
-      <div className="flex flex-wrap items-center justify-center gap-3 mb-6 text-xs font-mono">
+      <div className="flex flex-wrap items-center justify-center gap-4 mb-5 text-xs">
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-gradient-to-tr from-indigo-600 to-cyan-400 shadow-sm"></span>
-          <span className="text-slate-400">Default</span>
+          <span className="w-3 h-3 rounded-[2px] bg-[#5C728A]" aria-hidden="true" />
+          <span className="text-[#575752]">Default</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-gradient-to-tr from-amber-500 to-yellow-300 shadow-sm"></span>
-          <span className="text-amber-400">Comparing</span>
+          <span className="w-3 h-3 rounded-[2px] bg-[#EA580C]" aria-hidden="true" />
+          <span className="text-[#1C1C1A] font-medium">Comparing</span>
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-gradient-to-tr from-teal-500 to-emerald-400 shadow-sm"></span>
-          <span className="text-teal-400">Sorted</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-gradient-to-tr from-emerald-500 to-green-300 ring-1 ring-emerald-300 shadow-sm"></span>
-          <span className="text-emerald-400">Found</span>
-        </div>
+        {!isSearch && (
+          <div className="flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-[2px] bg-[#16A34A]" aria-hidden="true" />
+            <span className="text-[#1C1C1A] font-medium">Sorted</span>
+          </div>
+        )}
+        {isSearch && (
+          <div className="flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-[2px] bg-[#7C3AED]" aria-hidden="true" />
+            <span className="text-[#1C1C1A] font-medium">Found</span>
+          </div>
+        )}
       </div>
 
       {/* Bars Container */}
-      <div className="flex items-end justify-center gap-2 sm:gap-3 h-64 w-full max-w-2xl px-4 pb-2 border-b border-slate-700/80">
+      <div className="flex items-end justify-center gap-2 sm:gap-3 h-60 w-full max-w-2xl px-4 pb-2 border-b border-[#DDDDD8]">
         {array.map((val, idx) => {
           const style = getBarStyle(idx);
-          const barHeight = Math.max((Math.abs(val) / max) * 190, 16);
+          const barHeight = Math.max((Math.abs(val) / max) * 180, 16);
 
           return (
-            <div key={idx} className="flex flex-col items-center flex-1 max-w-[48px] group">
+            <div key={idx} className="flex flex-col items-center flex-1 max-w-[48px]">
               {/* Value Label */}
-              <span className={`text-xs font-mono font-bold mb-2 transition-all ${style.text}`}>
+              <span className={`text-xs font-mono font-semibold mb-1.5 ${style.text}`}>
                 {val}
               </span>
 
               {/* Graphical Bar */}
               <div
-                className={`w-full rounded-t-lg transition-all duration-300 ease-out ${style.bg}`}
+                className={`w-full rounded-t-[4px] transition-all duration-200 ease-out ${style.bg}`}
                 style={{ height: `${barHeight}px` }}
               />
 
               {/* Index Badge */}
-              <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border mt-2 transition-all ${style.badge}`}>
+              <span className={`text-[11px] px-1.5 py-0.5 rounded-[4px] border mt-1.5 ${style.badge}`}>
                 {idx}
               </span>
             </div>

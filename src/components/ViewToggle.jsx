@@ -2,38 +2,30 @@ import React from 'react'
 
 const ViewToggle = ({ viewMode, onChange }) => {
   return (
-    <div className="flex justify-center p-1">
-      <div className="inline-flex p-1 bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-800/80 shadow-lg">
-        <button
-          type="button"
-          onClick={() => onChange("2D")}
-          className={`flex items-center gap-2 px-4 py-1.5 text-xs font-semibold rounded-xl transition-all duration-200 cursor-pointer ${
-            viewMode === "2D"
-              ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md shadow-indigo-500/25"
-              : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
-          }`}
-        >
-          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7" />
-          </svg>
-          <span>2D Canvas</span>
-        </button>
+    <div className="inline-flex p-0.5 bg-[#F7F7F5] rounded-[5px] border border-[#DDDDD8]">
+      <button
+        type="button"
+        onClick={() => onChange("2D")}
+        className={`px-3 py-1 text-xs font-medium rounded-[4px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
+          viewMode === "2D"
+            ? "bg-[#2457D6] text-white"
+            : "text-[#575752] hover:text-[#1C1C1A]"
+        }`}
+      >
+        2D Canvas
+      </button>
 
-        <button
-          type="button"
-          onClick={() => onChange("3D")}
-          className={`flex items-center gap-2 px-4 py-1.5 text-xs font-semibold rounded-xl transition-all duration-200 cursor-pointer ${
-            viewMode === "3D"
-              ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md shadow-indigo-500/25"
-              : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
-          }`}
-        >
-          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-          </svg>
-          <span>3D Space</span>
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => onChange("3D")}
+        className={`px-3 py-1 text-xs font-medium rounded-[4px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
+          viewMode === "3D"
+            ? "bg-[#2457D6] text-white"
+            : "text-[#575752] hover:text-[#1C1C1A]"
+        }`}
+      >
+        3D Space
+      </button>
     </div>
   )
 }

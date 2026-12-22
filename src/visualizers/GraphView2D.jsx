@@ -9,66 +9,44 @@ export default function GraphView2D({ step }) {
   const getNodeTheme = (id) => {
     if (id === current) {
       return {
-        fill: "url(#currentGrad)",
-        stroke: "#facc15",
-        text: "#0f172a",
-        filter: "url(#glow)",
+        fill: "#EA580C",
+        stroke: "#C2410C",
+        text: "#FFFFFF",
       };
     }
     if (visited.includes(id)) {
       return {
-        fill: "url(#visitedGrad)",
-        stroke: "#34d399",
-        text: "#0f172a",
-        filter: "none",
+        fill: "#16A34A",
+        stroke: "#15803D",
+        text: "#FFFFFF",
       };
     }
     return {
-      fill: "url(#defaultGrad)",
-      stroke: "#6366f1",
-      text: "#ffffff",
-      filter: "none",
+      fill: "#5C728A",
+      stroke: "#475A6E",
+      text: "#FFFFFF",
     };
   };
 
   return (
-    <div className="w-full flex flex-col items-center p-3">
+    <div className="w-full flex flex-col items-center p-2">
       {/* Legend */}
-      <div className="flex items-center gap-4 mb-3 text-xs font-mono">
+      <div className="flex items-center gap-4 mb-3 text-xs">
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-indigo-500 border border-indigo-400"></span>
-          <span className="text-slate-400">Unvisited</span>
+          <span className="w-3 h-3 rounded-full bg-[#5C728A]" aria-hidden="true" />
+          <span className="text-[#575752]">Unvisited</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-amber-400 border border-amber-300 animate-pulse"></span>
-          <span className="text-amber-400">Current</span>
+          <span className="w-3 h-3 rounded-full bg-[#EA580C]" aria-hidden="true" />
+          <span className="text-[#1C1C1A] font-medium">Current</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-emerald-400 border border-emerald-300"></span>
-          <span className="text-emerald-400">Visited</span>
+          <span className="w-3 h-3 rounded-full bg-[#16A34A]" aria-hidden="true" />
+          <span className="text-[#1C1C1A] font-medium">Visited</span>
         </div>
       </div>
 
       <svg viewBox="0 0 500 360" className="w-full max-w-lg h-72">
-        <defs>
-          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="5" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-          <linearGradient id="defaultGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#4f46e5" />
-            <stop offset="100%" stopColor="#3b82f6" />
-          </linearGradient>
-          <linearGradient id="currentGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#fde047" />
-            <stop offset="100%" stopColor="#f59e0b" />
-          </linearGradient>
-          <linearGradient id="visitedGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#34d399" />
-            <stop offset="100%" stopColor="#059669" />
-          </linearGradient>
-        </defs>
-
         {/* Edges */}
         {edges.map(([a, b], idx) => {
           const p = pos(a);
@@ -85,10 +63,9 @@ export default function GraphView2D({ step }) {
               y1={p.y}
               x2={q.x}
               y2={q.y}
-              stroke={isEdgeActive ? "#818cf8" : "#334155"}
-              strokeWidth={isEdgeActive ? "3.5" : "2"}
-              strokeDasharray={isEdgeActive ? "none" : "none"}
-              className="transition-all duration-300"
+              stroke={isEdgeActive ? "#EA580C" : "#CCCCCC"}
+              strokeWidth={isEdgeActive ? "3" : "2"}
+              className="transition-colors duration-200"
             />
           );
         })}
@@ -97,15 +74,14 @@ export default function GraphView2D({ step }) {
         {nodes.map((n) => {
           const theme = getNodeTheme(n.id);
           return (
-            <g key={n.id} className="transition-all duration-300">
+            <g key={n.id}>
               <circle
                 cx={n.x}
                 cy={n.y}
-                r={n.id === current ? "25" : "22"}
+                r={n.id === current ? "24" : "22"}
                 fill={theme.fill}
                 stroke={theme.stroke}
-                strokeWidth="2.5"
-                filter={theme.filter}
+                strokeWidth="2"
                 className="transition-all duration-200"
               />
               <text
@@ -113,9 +89,9 @@ export default function GraphView2D({ step }) {
                 y={n.y + 5}
                 textAnchor="middle"
                 fill={theme.text}
-                fontSize="15"
-                fontWeight="700"
-                fontFamily="'JetBrains Mono', monospace"
+                fontSize="14"
+                fontWeight="600"
+                fontFamily="'IBM Plex Mono', monospace"
               >
                 {n.id}
               </text>

@@ -11,7 +11,7 @@ function layout(node, depth, counter, list, parent) {
 export default function TreeView2D({ step }) {
   if (!step || !step.tree) {
     return (
-      <div className="flex items-center justify-center h-64 text-slate-500 font-mono text-sm">
+      <div className="flex items-center justify-center h-64 text-[#575752] text-sm">
         Binary Search Tree is empty
       </div>
     );
@@ -29,23 +29,8 @@ export default function TreeView2D({ step }) {
   const height = Math.max(...list.map(py)) + 50;
 
   return (
-    <div className="overflow-x-auto w-full py-4 flex flex-col items-center">
+    <div className="overflow-x-auto w-full py-2 flex flex-col items-center">
       <svg width={Math.max(width, 300)} height={height} className="mx-auto">
-        <defs>
-          <filter id="treeGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-          <linearGradient id="treeNodeGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6366f1" />
-            <stop offset="100%" stopColor="#4338ca" />
-          </linearGradient>
-          <linearGradient id="treeHighlightGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#fde047" />
-            <stop offset="100%" stopColor="#eab308" />
-          </linearGradient>
-        </defs>
-
         {/* Tree Edges */}
         {list.map((n) => {
           if (n.parentValue === null) return null;
@@ -58,8 +43,8 @@ export default function TreeView2D({ step }) {
               y1={py(p)}
               x2={px(n)}
               y2={py(n)}
-              stroke="#475569"
-              strokeWidth="2.5"
+              stroke="#CCCCCC"
+              strokeWidth="2"
               strokeLinecap="round"
             />
           );
@@ -69,24 +54,23 @@ export default function TreeView2D({ step }) {
         {list.map((n) => {
           const isHighlight = n.value === step.highlight;
           return (
-            <g key={n.value} className="transition-all duration-300">
+            <g key={n.value}>
               <circle
                 cx={px(n)}
                 cy={py(n)}
-                r={isHighlight ? "23" : "20"}
-                fill={isHighlight ? "url(#treeHighlightGrad)" : "url(#treeNodeGrad)"}
-                stroke={isHighlight ? "#facc15" : "#818cf8"}
-                strokeWidth="2.5"
-                filter={isHighlight ? "url(#treeGlow)" : "none"}
+                r={isHighlight ? "22" : "20"}
+                fill={isHighlight ? "#EA580C" : "#5C728A"}
+                stroke={isHighlight ? "#C2410C" : "#475A6E"}
+                strokeWidth="2"
               />
               <text
                 x={px(n)}
                 y={py(n) + 5}
                 textAnchor="middle"
-                fill={isHighlight ? "#0f172a" : "#ffffff"}
+                fill="#FFFFFF"
                 fontSize="14"
-                fontWeight="700"
-                fontFamily="'JetBrains Mono', monospace"
+                fontWeight="600"
+                fontFamily="'IBM Plex Mono', monospace"
               >
                 {n.value}
               </text>

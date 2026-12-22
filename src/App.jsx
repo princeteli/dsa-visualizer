@@ -56,47 +56,36 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0e1a] text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
-      {/* Ambient background glows */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 -right-40 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-40 left-1/3 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="relative z-10 flex-1">
-        {/* Top Navbar */}
-        <header className="border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-xl sticky top-0 z-20">
-          <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
-                <span className="text-lg">⚡</span>
-              </div>
-              <div>
-                <h1 className="text-base sm:text-lg font-bold bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-                  DSA Visualizer
-                </h1>
-                <p className="text-[10px] text-slate-400 font-mono tracking-tight -mt-0.5">
-                  Interactive 2D & 3D Algorithm Engine
-                </p>
-              </div>
-            </div>
-
-            {/* Active Algo Tag */}
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-900 border border-slate-800 text-indigo-400">
-                {algo.name}
-              </span>
-              <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[10px] uppercase font-mono tracking-wider font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
-                {algo.type}
-              </span>
-            </div>
+    <div className="min-h-screen bg-[#F7F7F5] text-[#1C1C1A] flex flex-col selection:bg-[#2457D6] selection:text-white">
+      {/* Top Navbar */}
+      <header className="border-b border-[#DDDDD8] bg-[#FFFFFF] sticky top-0 z-20">
+        <div className="max-w-[1366px] mx-auto px-4 h-12 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2457D6]" aria-hidden="true" />
+            <h1 className="text-sm sm:text-base font-semibold tracking-tight text-[#1C1C1A]">
+              DSA Visualizer
+            </h1>
+            <span className="hidden sm:inline text-xs text-[#6B6B65]">
+              · 2D & 3D algorithm study tool
+            </span>
           </div>
-        </header>
 
-        {/* Main Content Dashboard */}
-        <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
-          {/* Controls & Input Section */}
+          {/* Active Algo Tag */}
+          <div className="flex items-center gap-2">
+            <span className="px-2.5 py-0.5 rounded-[4px] text-xs font-medium bg-[#F7F7F5] border border-[#DDDDD8] text-[#1C1C1A]">
+              {algo.name}
+            </span>
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded-[4px] text-xs font-medium bg-[#2457D6]/10 text-[#2457D6] border border-[#2457D6]/20 capitalize">
+              {algo.type}
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Dashboard */}
+      <main className="flex-1 max-w-[1366px] w-full mx-auto px-4 py-4 flex flex-col lg:flex-row gap-4 lg:items-stretch">
+        {/* Left Sidebar: Controls & Input */}
+        <aside className="w-full lg:w-[300px] shrink-0 flex flex-col gap-3">
           <InputPanel
             selectedAlgo={selectedAlgo}
             onAlgoChange={(algoKey) => {
@@ -114,49 +103,55 @@ const App = () => {
 
           {/* Error Banner */}
           {error && (
-            <div className="max-w-3xl mx-auto p-3.5 bg-red-950/80 border border-red-800/80 text-red-300 rounded-2xl text-center text-xs font-medium flex items-center justify-center gap-2 shadow-lg">
-              <svg className="w-4 h-4 text-red-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div
+              role="alert"
+              className="p-3 bg-[#FEF2F2] border border-[#FCA5A5] text-[#991B1B] rounded-[6px] text-xs font-medium flex items-start gap-2"
+            >
+              <svg className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
               <span>{error}</span>
             </div>
           )}
+        </aside>
 
-          {/* 2D / 3D Dimension Switcher (only for array algorithms) */}
-          {algo?.type === "array" && (
-            <div className="flex justify-center">
+        {/* Right Hero Stage: Visualization + Docked Step & Playback Controls */}
+        <section className="flex-1 min-w-0 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[6px] flex flex-col justify-between overflow-hidden">
+          {/* Stage Toolbar */}
+          <div className="px-4 py-2.5 border-b border-[#DDDDD8] flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF]">
+            <div className="text-sm font-semibold text-[#1C1C1A]">
+              {algo.name}
+            </div>
+            {algo?.type === "array" && (
               <ViewToggle viewMode={viewMode} onChange={setViewMode} />
-            </div>
-          )}
+            )}
+          </div>
 
-          {/* Central Visualizer Stage */}
-          <div className="max-w-4xl mx-auto bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl shadow-2xl p-4 sm:p-6 transition-all">
-            <div className="min-h-[280px] sm:min-h-[320px] flex items-center justify-center">
-              {Visualizer && stepper.step ? (
-                <Visualizer step={stepper.step} />
-              ) : (
-                <div className="text-center py-12 px-4 space-y-2">
-                  <div className="w-12 h-12 mx-auto rounded-2xl bg-slate-800/60 border border-slate-700/60 flex items-center justify-center text-2xl mb-3">
-                    🚀
-                  </div>
-                  <p className="text-sm font-medium text-slate-300">
-                    No active visualization running
-                  </p>
-                  <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Select your algorithm, tweak the input if desired, and click <span className="text-indigo-400 font-semibold">"Generate & Run Visualization"</span>.
-                  </p>
-                </div>
-              )}
-            </div>
+          {/* Central Visualizer Canvas */}
+          <div className="flex-1 min-h-[280px] lg:min-h-[380px] flex items-center justify-center p-4 bg-[#FFFFFF]">
+            {Visualizer && stepper.step ? (
+              <Visualizer step={stepper.step} />
+            ) : (
+              <div className="text-center py-10 px-4 max-w-sm mx-auto space-y-1.5">
+                <p className="text-sm font-semibold text-[#1C1C1A]">
+                  No active visualization
+                </p>
+                <p className="text-xs text-[#575752] leading-relaxed">
+                  Select an algorithm, adjust the input if needed, and click{" "}
+                  <span className="font-semibold text-[#2457D6]">Generate &amp; Run Visualization</span>.
+                </p>
+              </div>
+            )}
+          </div>
 
-            {/* Step HUD Console */}
+          {/* Docked Step Info & Playback Controls */}
+          <div className="border-t border-[#DDDDD8] bg-[#F7F7F5] px-4 py-3 space-y-2.5">
             <StepInfo
               message={stepper.step?.message || ''}
               current={stepper.total > 0 ? stepper.i + 1 : 0}
               total={stepper.total}
             />
 
-            {/* Playback Controls Deck */}
             <Controls
               onPrev={stepper.prev}
               onNext={stepper.next}
@@ -172,13 +167,8 @@ const App = () => {
               onSeek={stepper.goTo}
             />
           </div>
-        </main>
-      </div>
-
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-slate-800/60 py-4 text-center text-xs font-mono text-slate-500">
-        DSA Visualizer • Bubble, Selection, Insertion, Linear/Binary Search, BFS, DFS, BST
-      </footer>
+        </section>
+      </main>
     </div>
   )
 }
