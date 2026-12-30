@@ -7,7 +7,8 @@ import ViewToggle from './components/ViewToggle'
 import CodePanel from './components/CodePanel'
 import ArrayView2D from './visualizers/ArrayView2D'
 import { algorithms } from "./algorithms";
-import { parseArray } from "./utils/parseInput";
+import { sampleGraph } from "./algorithms/graph/sampleGraph";
+import { parseArray, parseGraph } from "./utils/parseInput";
 import { visualizers } from "./visualizers";
 
 const COMPARE_PRESETS = [
@@ -29,6 +30,8 @@ const App = () => {
   const [compareAlgoB, setCompareAlgoB] = useState("insertionSort");
   const [inputText, setInputText] = useState("5, 2, 9, 1, 7, 6");
   const [targetText, setTargetText] = useState("9");
+  const [graphEdgesText, setGraphEdgesText] = useState("0-1, 0-2, 1-3, 1-4, 2-5");
+  const [startNodeText, setStartNodeText] = useState("0");
   const [viewMode, setViewMode] = useState("2D");
   const [error, setError] = useState("");
 
@@ -77,10 +80,15 @@ const App = () => {
       return;
     }
 
-    // algorithms that don't need input like graphs
+    // graph algorithms with custom edges & start node
     if (algo.input === "none") {
+      const parsedGraph = parseGraph(graphEdgesText, startNodeText, sampleGraph);
+      if (!parsedGraph.ok) {
+        setError(parsedGraph.error);
+        return;
+      }
       setError("");
-      stepper.load(algo.run());
+      stepper.load(algo.run(parsedGraph.graph, parsedGraph.start));
       return;
     }
 
@@ -201,6 +209,10 @@ const App = () => {
               onTargetChange={setTargetText}
               needsTarget={!!algo.needsTarget}
               isGraph={algo.input === "none"}
+              graphEdgesText={graphEdgesText}
+              onGraphEdgesChange={setGraphEdgesText}
+              startNodeText={startNodeText}
+              onStartNodeChange={setStartNodeText}
               onVisualize={handleVisualize}
             />
           ) : (

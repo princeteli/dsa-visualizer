@@ -3,8 +3,10 @@ import React from 'react';
 export default function GraphView2D({ step }) {
   if (!step || !step.nodes) return null;
 
-  const { nodes, edges, visited = [], current = null } = step;
+  const { nodes, edges, visited = [], current = null, queue, stack } = step;
   const pos = (id) => nodes.find((n) => n.id === id);
+  const isQueue = Array.isArray(queue);
+  const isStack = Array.isArray(stack);
 
   const getNodeTheme = (id) => {
     if (id === current) {
@@ -99,6 +101,67 @@ export default function GraphView2D({ step }) {
           );
         })}
       </svg>
+
+      {/* Live Queue / Stack & Visited Order */}
+      <div className="w-full max-w-lg mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {(isQueue || isStack) && (
+          <div className="p-2.5 bg-[#F7F7F5] border border-[#DDDDD8] rounded-[5px]">
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-xs font-semibold text-[#1C1C1A]">
+                {isQueue ? "Queue (FIFO)" : "Stack (LIFO)"}
+              </span>
+              <span className="text-[11px] text-[#575752]">
+                {isQueue ? "Front → Back" : "Bottom → Top"}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 min-h-[28px]">
+              {(isQueue ? queue : stack).length === 0 ? (
+                <span className="text-xs text-[#8A8A83]">Empty</span>
+              ) : (
+                (isQueue ? queue : stack).map((id, idx, arr) => {
+                  const isNextOut = isQueue ? idx === 0 : idx === arr.length - 1;
+                  return (
+                    <span
+                      key={`${id}-${idx}`}
+                      className={`px-2 py-0.5 text-xs font-mono font-semibold rounded-[4px] border ${
+                        isNextOut
+                          ? "bg-[#2457D6] text-white border-[#2457D6]"
+                          : "bg-[#FFFFFF] text-[#1C1C1A] border-[#DDDDD8]"
+                      }`}
+                      title={isNextOut ? (isQueue ? "Next to dequeue" : "Top of stack (next to pop)") : undefined}
+                    >
+                      {id}
+                    </span>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        )}
+
+        <div className="p-2.5 bg-[#F7F7F5] border border-[#DDDDD8] rounded-[5px]">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-xs font-semibold text-[#1C1C1A]">Visited order</span>
+            <span className="text-[11px] text-[#575752]">{visited.length} nodes</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1 min-h-[28px]">
+            {visited.length === 0 ? (
+              <span className="text-xs text-[#8A8A83]">None yet</span>
+            ) : (
+              visited.map((id, idx) => (
+                <span key={`${id}-${idx}`} className="inline-flex items-center gap-1">
+                  <span className="px-2 py-0.5 text-xs font-mono font-semibold rounded-[4px] bg-[#16A34A]/15 text-[#15803D] border border-[#16A34A]/30">
+                    {id}
+                  </span>
+                  {idx < visited.length - 1 && (
+                    <span className="text-xs text-[#8A8A83]">→</span>
+                  )}
+                </span>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

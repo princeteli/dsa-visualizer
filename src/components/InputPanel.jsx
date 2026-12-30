@@ -8,6 +8,12 @@ const PRESETS = [
   { label: "Nearly Sorted", val: "1, 2, 4, 3, 5, 7, 6, 8" },
 ];
 
+const GRAPH_PRESETS = [
+  { label: "Sample", edges: "0-1, 0-2, 1-3, 1-4, 2-5", start: "0" },
+  { label: "Cycle", edges: "0-1, 1-2, 2-3, 3-0, 1-4", start: "0" },
+  { label: "Diamond", edges: "0-1, 0-2, 1-3, 2-3, 3-4", start: "0" },
+];
+
 const InputPanel = ({
   selectedAlgo,
   onAlgoChange,
@@ -17,6 +23,10 @@ const InputPanel = ({
   onTargetChange,
   needsTarget,
   isGraph,
+  graphEdgesText,
+  onGraphEdgesChange,
+  startNodeText,
+  onStartNodeChange,
   onVisualize
 }) => {
   const handlePresetClick = (preset) => {
@@ -102,13 +112,55 @@ const InputPanel = ({
               </div>
             </div>
           ) : (
-            <div>
-              <span className="block text-xs font-semibold text-[#1C1C1A] mb-1.5">
-                Graph model
-              </span>
-              <div className="px-3 py-2.5 bg-[#F7F7F5] border border-[#DDDDD8] rounded-[4px] text-xs text-[#575752] flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#16A34A] shrink-0" />
-                <span>Using built-in sample graph (6 nodes, 5 edges)</span>
+            <div className="space-y-3">
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <label
+                    htmlFor="graph-edges-input"
+                    className="text-xs font-semibold text-[#1C1C1A]"
+                  >
+                    Graph edges
+                  </label>
+                  <span className="text-xs text-[#575752]">e.g. 0-1, 0-2</span>
+                </div>
+                <input
+                  id="graph-edges-input"
+                  value={graphEdgesText}
+                  onChange={(e) => onGraphEdgesChange(e.target.value)}
+                  placeholder="0-1, 0-2, 1-3, 1-4, 2-5"
+                  className="w-full px-3 py-2 bg-[#FFFFFF] text-[#1C1C1A] font-mono text-sm border border-[#DDDDD8] rounded-[4px] focus:outline-none focus:border-[#2457D6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] placeholder-[#8A8A83]"
+                />
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {GRAPH_PRESETS.map((gp) => (
+                    <button
+                      key={gp.label}
+                      type="button"
+                      onClick={() => {
+                        onGraphEdgesChange(gp.edges);
+                        onStartNodeChange(gp.start);
+                      }}
+                      className="text-xs px-2 py-1 rounded-[4px] bg-[#F7F7F5] hover:bg-[#EAEAE6] text-[#1C1C1A] border border-[#DDDDD8] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6]"
+                    >
+                      {gp.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="graph-start-input"
+                  className="block text-xs font-semibold text-[#1C1C1A] mb-1.5"
+                >
+                  Start node
+                </label>
+                <input
+                  id="graph-start-input"
+                  value={startNodeText}
+                  onChange={(e) => onStartNodeChange(e.target.value)}
+                  placeholder="0"
+                  className="w-full px-3 py-2 bg-[#FFFFFF] text-[#1C1C1A] font-mono text-sm border border-[#DDDDD8] rounded-[4px] focus:outline-none focus:border-[#2457D6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6]"
+                />
               </div>
             </div>
           )}
