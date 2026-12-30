@@ -16,13 +16,35 @@ export const bstInsertCode = [
 ];
 
 // tree ka deep copy, taaki har step ka apna alag tree rahe
-function cloneTree(node) {
+export function cloneTree(node) {
   if (!node) return null;
   return {
     value: node.value,
     left: cloneTree(node.left),
     right: cloneTree(node.right),
   };
+}
+
+export function buildBstFromArray(input) {
+  let root = null;
+  for (const val of input) {
+    if (root === null) {
+      root = { value: val, left: null, right: null };
+      continue;
+    }
+    let cur = root;
+    while (true) {
+      if (val === cur.value) break;
+      if (val < cur.value) {
+        if (!cur.left) { cur.left = { value: val, left: null, right: null }; break; }
+        cur = cur.left;
+      } else {
+        if (!cur.right) { cur.right = { value: val, left: null, right: null }; break; }
+        cur = cur.right;
+      }
+    }
+  }
+  return root;
 }
 
 export function bstInsertSteps(input) {

@@ -11,7 +11,7 @@ const PRESETS = [
 const GRAPH_PRESETS = [
   { label: "Sample", edges: "0-1, 0-2, 1-3, 1-4, 2-5", start: "0" },
   { label: "Cycle", edges: "0-1, 1-2, 2-3, 3-0, 1-4", start: "0" },
-  { label: "Diamond", edges: "0-1, 0-2, 1-3, 2-3, 3-4", start: "0" },
+  { label: "Weighted", edges: "0-1:4, 0-2:1, 2-1:2, 1-3:1, 2-3:5, 3-4:3", start: "0" },
 ];
 
 const InputPanel = ({
@@ -56,17 +56,25 @@ const InputPanel = ({
                 <option value="bubbleSort">Bubble Sort</option>
                 <option value="selectionSort">Selection Sort</option>
                 <option value="insertionSort">Insertion Sort</option>
+                <option value="mergeSort">Merge Sort</option>
+                <option value="quickSort">Quick Sort</option>
               </optgroup>
               <optgroup label="Searching Algorithms" className="bg-[#FFFFFF] text-[#1C1C1A]">
                 <option value="linearSearch">Linear Search</option>
                 <option value="binarySearch">Binary Search</option>
               </optgroup>
-              <optgroup label="Graph Traversal" className="bg-[#FFFFFF] text-[#1C1C1A]">
+              <optgroup label="Graph Algorithms" className="bg-[#FFFFFF] text-[#1C1C1A]">
                 <option value="bfs">Breadth-First Search (BFS)</option>
                 <option value="dfs">Depth-First Search (DFS)</option>
+                <option value="dijkstra">Dijkstra&apos;s Shortest Path</option>
               </optgroup>
               <optgroup label="Tree Data Structures" className="bg-[#FFFFFF] text-[#1C1C1A]">
-                <option value="bstInsert">Binary Search Tree (BST Insert)</option>
+                <option value="bstInsert">BST Insert</option>
+                <option value="bstSearch">BST Search</option>
+                <option value="bstDelete">BST Delete</option>
+                <option value="bstInorder">BST Inorder Traversal</option>
+                <option value="bstPreorder">BST Preorder Traversal</option>
+                <option value="bstPostorder">BST Postorder Traversal</option>
               </optgroup>
             </select>
             <div className="absolute right-2.5 top-2.5 pointer-events-none text-[#575752]">

@@ -52,15 +52,18 @@ export default function TreeView2D({ step }) {
 
         {/* Tree Nodes */}
         {list.map((n) => {
+          const isFound = n.value === step.found;
           const isHighlight = n.value === step.highlight;
+          const fill = isFound ? "#7C3AED" : isHighlight ? "#EA580C" : "#5C728A";
+          const stroke = isFound ? "#6D28D9" : isHighlight ? "#C2410C" : "#475A6E";
           return (
             <g key={n.value}>
               <circle
                 cx={px(n)}
                 cy={py(n)}
-                r={isHighlight ? "22" : "20"}
-                fill={isHighlight ? "#EA580C" : "#5C728A"}
-                stroke={isHighlight ? "#C2410C" : "#475A6E"}
+                r={isFound || isHighlight ? "22" : "20"}
+                fill={fill}
+                stroke={stroke}
                 strokeWidth="2"
               />
               <text
@@ -78,6 +81,31 @@ export default function TreeView2D({ step }) {
           );
         })}
       </svg>
+
+      {Array.isArray(step.order) && (
+        <div className="w-full max-w-lg mt-3 p-2.5 bg-[#F7F7F5] border border-[#DDDDD8] rounded-[5px]">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-xs font-semibold text-[#1C1C1A]">Traversal order</span>
+            <span className="text-[11px] text-[#575752]">{step.order.length} visited</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1 min-h-[26px]">
+            {step.order.length === 0 ? (
+              <span className="text-xs text-[#8A8A83]">None yet</span>
+            ) : (
+              step.order.map((val, idx) => (
+                <span key={`${val}-${idx}`} className="inline-flex items-center gap-1">
+                  <span className="px-2 py-0.5 text-xs font-mono font-semibold rounded-[4px] bg-[#16A34A]/15 text-[#15803D] border border-[#16A34A]/30">
+                    {val}
+                  </span>
+                  {idx < step.order.length - 1 && (
+                    <span className="text-xs text-[#8A8A83]">→</span>
+                  )}
+                </span>
+              ))
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

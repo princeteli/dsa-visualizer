@@ -3,10 +3,11 @@ import React from 'react';
 export default function GraphView2D({ step }) {
   if (!step || !step.nodes) return null;
 
-  const { nodes, edges, visited = [], current = null, queue, stack } = step;
+  const { nodes, edges, visited = [], current = null, queue, stack, distances } = step;
   const pos = (id) => nodes.find((n) => n.id === id);
   const isQueue = Array.isArray(queue);
   const isStack = Array.isArray(stack);
+  const hasDistances = distances && typeof distances === "object";
 
   const getNodeTheme = (id) => {
     if (id === current) {
@@ -50,25 +51,53 @@ export default function GraphView2D({ step }) {
 
       <svg viewBox="0 0 500 360" className="w-full max-w-lg h-72">
         {/* Edges */}
-        {edges.map(([a, b], idx) => {
+        {edges.map(([a, b, w], idx) => {
           const p = pos(a);
           const q = pos(b);
           if (!p || !q) return null;
           const isEdgeActive =
             (a === current && visited.includes(b)) ||
             (b === current && visited.includes(a));
+          const midX = (p.x + q.x) / 2;
+          const midY = (p.y + q.y) / 2;
 
           return (
-            <line
-              key={idx}
-              x1={p.x}
-              y1={p.y}
-              x2={q.x}
-              y2={q.y}
-              stroke={isEdgeActive ? "#EA580C" : "#CCCCCC"}
-              strokeWidth={isEdgeActive ? "3" : "2"}
-              className="transition-colors duration-200"
-            />
+            <g key={idx}>
+              <line
+                x1={p.x}
+                y1={p.y}
+                x2={q.x}
+                y2={q.y}
+                stroke={isEdgeActive ? "#EA580C" : "#CCCCCC"}
+                strokeWidth={isEdgeActive ? "3" : "2"}
+                className="transition-colors duration-200"
+              />
+              {w !== undefined && (
+                <>
+                  <rect
+                    x={midX - 10}
+                    y={midY - 9}
+                    width="20"
+                    height="18"
+                    rx="3"
+                    fill="#FFFFFF"
+                    stroke="#DDDDD8"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x={midX}
+                    y={midY + 4}
+                    textAnchor="middle"
+                    fill="#1C1C1A"
+                    fontSize="11"
+                    fontWeight="600"
+                    fontFamily="'IBM Plex Mono', monospace"
+                  >
+                    {w}
+                  </text>
+                </>
+              )}
+            </g>
           );
         })}
 
@@ -162,6 +191,31 @@ export default function GraphView2D({ step }) {
           </div>
         </div>
       </div>
+
+      {hasDistances && (
+        <div className="w-full max-w-lg mt-2.5 p-2.5 bg-[#F7F7F5] border border-[#DDDDD8] rounded-[5px]">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-xs font-semibold text-[#1C1C1A]">Shortest distances from start</span>
+            <span className="text-[11px] text-[#575752]">Node : Distance</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {Object.entries(distances).map(([id, d]) => (
+              <span
+                key={id}
+                className={`px-2 py-0.5 text-xs font-mono rounded-[4px] border ${
+                  Number(id) === current
+                    ? "bg-[#EA580C]/15 text-[#C2410C] border-[#EA580C]/40 font-semibold"
+                    : visited.includes(Number(id))
+                    ? "bg-[#16A34A]/15 text-[#15803D] border-[#16A34A]/30 font-semibold"
+                    : "bg-[#FFFFFF] text-[#1C1C1A] border-[#DDDDD8]"
+                }`}
+              >
+                {id}: {d === Infinity ? "∞" : d}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -35,16 +35,20 @@ export function parseGraph(edgesText, startText, defaultGraph) {
   const nodeIds = new Set();
 
   for (const token of raw) {
-    const match = token.match(/^(\d+)\s*[-:\s]\s*(\d+)$/);
+    const match = token.match(/^(\d+)\s*[-:\s]\s*(\d+)(?:\s*[:=]\s*(\d+))?$/);
     if (!match) {
-      return { ok: false, error: `Invalid edge "${token}". Format: 0-1, 0-2` };
+      return { ok: false, error: `Invalid edge "${token}". Format: 0-1 or 0-1:4` };
     }
     const a = Number(match[1]);
     const b = Number(match[2]);
+    const w = match[3] !== undefined ? Number(match[3]) : undefined;
     if (a === b) {
       return { ok: false, error: `Self-loop (${a}-${b}) allowed nahi hai` };
     }
-    edges.push([a, b]);
+    if (w !== undefined && w <= 0) {
+      return { ok: false, error: `Edge weight (${w}) positive hona chahiye` };
+    }
+    edges.push(w !== undefined ? [a, b, w] : [a, b]);
     nodeIds.add(a);
     nodeIds.add(b);
   }
