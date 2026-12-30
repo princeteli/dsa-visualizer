@@ -11,7 +11,7 @@ function layout(node, depth, counter, list, parent) {
 export default function TreeView2D({ step, onSelectNode }) {
   if (!step || !step.tree) {
     return (
-      <div className="flex items-center justify-center h-64 text-[#575752] text-sm">
+      <div className="flex items-center justify-center h-64 text-slate-300 text-sm">
         Binary Search Tree is empty
       </div>
     );
@@ -43,7 +43,7 @@ export default function TreeView2D({ step, onSelectNode }) {
               y1={py(p)}
               x2={px(n)}
               y2={py(n)}
-              stroke="#CCCCCC"
+              stroke="#475569"
               strokeWidth="2"
               strokeLinecap="round"
             />
@@ -54,8 +54,8 @@ export default function TreeView2D({ step, onSelectNode }) {
         {list.map((n) => {
           const isFound = n.value === step.found;
           const isHighlight = n.value === step.highlight;
-          const fill = isFound ? "#7C3AED" : isHighlight ? "#EA580C" : "#5C728A";
-          const stroke = isFound ? "#6D28D9" : isHighlight ? "#C2410C" : "#475A6E";
+          const fill = isFound ? "#7C3AED" : isHighlight ? "#EA580C" : "#2563EB";
+          const stroke = isFound ? "#A78BFA" : isHighlight ? "#FB923C" : "#60A5FA";
           return (
             <g
               key={n.value}
@@ -87,22 +87,22 @@ export default function TreeView2D({ step, onSelectNode }) {
       </svg>
 
       {Array.isArray(step.order) && (
-        <div className="w-full max-w-lg mt-3 p-2.5 bg-[#F7F7F5] border border-[#DDDDD8] rounded-[5px]">
+        <div className="w-full max-w-lg mt-3 p-2.5 bg-slate-950/75 backdrop-blur-md border border-blue-500/30 rounded-[6px]">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-semibold text-[#1C1C1A]">Traversal order</span>
-            <span className="text-[11px] text-[#575752]">{step.order.length} visited</span>
+            <span className="text-xs font-semibold text-white">Traversal order</span>
+            <span className="text-[11px] text-slate-400">{step.order.length} visited</span>
           </div>
           <div className="flex flex-wrap items-center gap-1 min-h-[26px]">
             {step.order.length === 0 ? (
-              <span className="text-xs text-[#8A8A83]">None yet</span>
+              <span className="text-xs text-slate-400">None yet</span>
             ) : (
               step.order.map((val, idx) => (
                 <span key={`${val}-${idx}`} className="inline-flex items-center gap-1">
-                  <span className="px-2 py-0.5 text-xs font-mono font-semibold rounded-[4px] bg-[#16A34A]/15 text-[#15803D] border border-[#16A34A]/30">
+                  <span className="px-2 py-0.5 text-xs font-mono font-semibold rounded-[4px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                     {val}
                   </span>
                   {idx < step.order.length - 1 && (
-                    <span className="text-xs text-[#8A8A83]">→</span>
+                    <span className="text-xs text-slate-400">→</span>
                   )}
                 </span>
               ))

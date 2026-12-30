@@ -22,12 +22,12 @@ const Controls = ({
       {/* Interactive Timeline Scrubber */}
       {hasSteps && (
         <div className="space-y-1">
-          <div className="flex justify-between items-center text-xs text-[#575752]">
+          <div className="flex justify-between items-center text-xs text-slate-300">
             <span>Progress</span>
-            <span className="font-medium text-[#1C1C1A]">{Math.round(progressPercent)}%</span>
+            <span className="font-medium text-blue-300">{Math.round(progressPercent)}%</span>
           </div>
           <div
-            className="relative h-2 bg-[#E6E6E1] rounded-[4px] overflow-hidden cursor-pointer border border-[#DDDDD8] hover:border-[#B8B8B0] transition-colors"
+            className="relative h-2 bg-slate-900/90 rounded-[4px] overflow-hidden cursor-pointer border border-blue-500/30 hover:border-blue-400/60 transition-colors"
             onClick={(e) => {
               if (!onSeek || !hasSteps) return;
               const rect = e.currentTarget.getBoundingClientRect();
@@ -38,7 +38,7 @@ const Controls = ({
             }}
           >
             <div
-              className="h-full bg-[#2457D6] transition-all duration-150"
+              className="h-full bg-gradient-to-r from-blue-600 to-cyan-400 transition-all duration-150 shadow-[0_0_10px_rgba(59,130,246,0.6)]"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -55,7 +55,7 @@ const Controls = ({
             onClick={onReset}
             disabled={!hasSteps}
             title="Reset to beginning"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1C1C1A] bg-[#FFFFFF] hover:bg-[#EAEAE6] border border-[#DDDDD8] rounded-[4px] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6]"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-200 bg-slate-900/85 hover:bg-blue-600/25 border border-blue-500/40 rounded-[6px] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -69,7 +69,7 @@ const Controls = ({
             onClick={onPrev}
             disabled={!canPrev}
             title="Previous step"
-            className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#1C1C1A] bg-[#FFFFFF] hover:bg-[#EAEAE6] border border-[#DDDDD8] rounded-[4px] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6]"
+            className="flex items-center gap-1 px-3.5 py-2 text-xs font-medium text-slate-200 bg-slate-900/85 hover:bg-blue-600/25 border border-blue-500/40 rounded-[6px] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -84,10 +84,10 @@ const Controls = ({
               onClick={onTogglePlay}
               disabled={!hasSteps}
               title={isPlaying ? "Pause" : "Auto Play"}
-              className={`flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-[4px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
+              className={`flex items-center gap-1.5 px-5 py-2 text-xs font-semibold rounded-[6px] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                 isPlaying
-                  ? "bg-[#1C1C1A] hover:bg-[#333330] text-white"
-                  : "bg-[#2457D6] hover:bg-[#1D48B8] text-white"
+                  ? "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-[0_0_16px_rgba(245,158,11,0.55)]"
+                  : "bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-cyan-500 text-white shadow-[0_0_18px_rgba(59,130,246,0.6)]"
               } disabled:opacity-40 disabled:cursor-not-allowed`}
             >
               {isPlaying ? (
@@ -114,7 +114,7 @@ const Controls = ({
             onClick={onNext}
             disabled={!canNext}
             title="Next step"
-            className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#1C1C1A] bg-[#FFFFFF] hover:bg-[#EAEAE6] border border-[#DDDDD8] rounded-[4px] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6]"
+            className="flex items-center gap-1 px-3.5 py-2 text-xs font-medium text-slate-200 bg-slate-900/85 hover:bg-blue-600/25 border border-blue-500/40 rounded-[6px] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
           >
             <span>Next</span>
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -125,17 +125,17 @@ const Controls = ({
 
         {/* Speed Selector Controls */}
         {onSpeedChange && (
-          <div className="flex items-center gap-1 bg-[#FFFFFF] p-0.5 rounded-[4px] border border-[#DDDDD8]">
-            <span className="text-xs text-[#575752] px-2">Speed:</span>
+          <div className="flex items-center gap-1 bg-slate-950/80 p-0.5 rounded-[6px] border border-blue-500/35">
+            <span className="text-xs text-slate-400 px-2">Speed:</span>
             {[0.5, 1, 2, 4].map((spd) => (
               <button
                 key={spd}
                 type="button"
                 onClick={() => onSpeedChange(spd)}
-                className={`px-2 py-1 text-xs font-medium rounded-[3px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
+                className={`px-2 py-1 text-xs font-medium rounded-[4px] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                   speed === spd
-                    ? "bg-[#2457D6] text-white"
-                    : "text-[#575752] hover:text-[#1C1C1A] hover:bg-[#F7F7F5]"
+                    ? "bg-blue-600 text-white shadow-[0_0_10px_rgba(37,99,235,0.6)]"
+                    : "text-slate-300 hover:text-white hover:bg-slate-800/70"
                 }`}
               >
                 {spd}x
@@ -146,10 +146,10 @@ const Controls = ({
       </div>
 
       {/* Keyboard Shortcuts Hint */}
-      <div className="hidden sm:flex items-center justify-end gap-3 text-[11px] text-[#6B6B65]">
-        <span><kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[3px] font-mono text-[10px]">Space</kbd> Play/Pause</span>
-        <span><kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[3px] font-mono text-[10px]">←</kbd> <kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[3px] font-mono text-[10px]">→</kbd> Step</span>
-        <span><kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[3px] font-mono text-[10px]">R</kbd> Reset</span>
+      <div className="hidden sm:flex items-center justify-end gap-3 text-[11px] text-slate-400">
+        <span><kbd className="px-1.5 py-0.5 bg-slate-900 border border-blue-500/30 rounded-[3px] font-mono text-[10px] text-slate-200">Space</kbd> Play/Pause</span>
+        <span><kbd className="px-1.5 py-0.5 bg-slate-900 border border-blue-500/30 rounded-[3px] font-mono text-[10px] text-slate-200">←</kbd> <kbd className="px-1.5 py-0.5 bg-slate-900 border border-blue-500/30 rounded-[3px] font-mono text-[10px] text-slate-200">→</kbd> Step</span>
+        <span><kbd className="px-1.5 py-0.5 bg-slate-900 border border-blue-500/30 rounded-[3px] font-mono text-[10px] text-slate-200">R</kbd> Reset</span>
       </div>
     </div>
   )

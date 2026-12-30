@@ -2,14 +2,14 @@ import React from 'react'
 
 const ViewToggle = ({ viewMode, onChange }) => {
   return (
-    <div className="inline-flex p-0.5 bg-[#F7F7F5] rounded-[5px] border border-[#DDDDD8]">
+    <div className="inline-flex p-0.5 bg-slate-950/80 rounded-[6px] border border-blue-500/35">
       <button
         type="button"
         onClick={() => onChange("2D")}
-        className={`px-3 py-1 text-xs font-medium rounded-[4px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
+        className={`px-3 py-1 text-xs font-medium rounded-[4px] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
           viewMode === "2D"
-            ? "bg-[#2457D6] text-white"
-            : "text-[#575752] hover:text-[#1C1C1A]"
+            ? "bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.6)]"
+            : "text-slate-300 hover:text-white"
         }`}
       >
         2D Canvas
@@ -18,10 +18,10 @@ const ViewToggle = ({ viewMode, onChange }) => {
       <button
         type="button"
         onClick={() => onChange("3D")}
-        className={`px-3 py-1 text-xs font-medium rounded-[4px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
+        className={`px-3 py-1 text-xs font-medium rounded-[4px] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
           viewMode === "3D"
-            ? "bg-[#2457D6] text-white"
-            : "text-[#575752] hover:text-[#1C1C1A]"
+            ? "bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.6)]"
+            : "text-slate-300 hover:text-white"
         }`}
       >
         3D Space

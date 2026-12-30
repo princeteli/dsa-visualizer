@@ -9,7 +9,7 @@ function Bar({ x, height, color, label }) {
         <boxGeometry args={[0.75, height, 0.75]} />
         <meshStandardMaterial color={color} roughness={0.55} metalness={0.05} />
       </mesh>
-      <Text position={[0, height + 0.5, 0]} fontSize={0.5} color="#1C1C1A" font={undefined}>
+      <Text position={[0, height + 0.5, 0]} fontSize={0.5} color="#F8FAFC" font={undefined}>
         {label}
       </Text>
     </group>
@@ -23,27 +23,27 @@ export default function ArrayView3D({ step }) {
   const max = Math.max(...array.map((n) => Math.abs(n)), 1);
 
   const getColor = (idx) => {
-    if (found === idx) return "#7C3AED";
-    if (comparing.includes(idx)) return "#EA580C";
-    if (sorted.includes(idx)) return "#16A34A";
-    return "#5C728A";
+    if (found === idx) return "#A855F7";
+    if (comparing.includes(idx)) return "#F97316";
+    if (sorted.includes(idx)) return "#22C55E";
+    return "#3B82F6";
   };
 
   return (
-    <div className="relative h-80 w-full rounded-[5px] overflow-hidden bg-[#F7F7F5] border border-[#DDDDD8]">
+    <div className="relative h-80 w-full rounded-lg overflow-hidden bg-[#070B14]/85 border border-blue-500/35">
       {/* 3D Interaction Tip */}
-      <div className="absolute top-2.5 right-2.5 z-10 px-2.5 py-1 rounded-[4px] bg-[#FFFFFF] border border-[#DDDDD8] text-xs text-[#575752] pointer-events-none">
+      <div className="absolute top-2.5 right-2.5 z-10 px-2.5 py-1 rounded-[5px] bg-slate-950/85 border border-blue-500/30 text-xs text-slate-300 pointer-events-none">
         <span>Drag to rotate · Scroll to zoom</span>
       </div>
 
       <Canvas camera={{ position: [0, 5, 12], fov: 45 }}>
-        <color attach="background" args={["#F7F7F5"]} />
-        <ambientLight intensity={1.1} />
-        <directionalLight position={[10, 15, 10]} intensity={1.0} />
-        <pointLight position={[-10, -5, -10]} intensity={0.4} />
+        <color attach="background" args={["#070B14"]} />
+        <ambientLight intensity={0.9} />
+        <directionalLight position={[10, 15, 10]} intensity={1.2} />
+        <pointLight position={[-10, -5, -10]} intensity={0.5} />
 
         {/* Floor Grid/Plane */}
-        <gridHelper args={[20, 20, "#CCCCCC", "#E5E5E0"]} position={[0, 0, 0]} />
+        <gridHelper args={[20, 20, "#3B82F6", "#1E293B"]} position={[0, 0, 0]} />
 
         {array.map((val, idx) => (
           <Bar

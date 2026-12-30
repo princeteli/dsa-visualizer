@@ -25,8 +25,8 @@ export default function GraphView2D({ step, onSelectNode }) {
       };
     }
     return {
-      fill: "#5C728A",
-      stroke: "#475A6E",
+      fill: "#2563EB",
+      stroke: "#60A5FA",
       text: "#FFFFFF",
     };
   };
@@ -34,18 +34,18 @@ export default function GraphView2D({ step, onSelectNode }) {
   return (
     <div className="w-full flex flex-col items-center p-2">
       {/* Legend */}
-      <div className="flex items-center gap-4 mb-3 text-xs">
+      <div className="flex items-center gap-4 mb-3 text-xs px-3 py-1.5 rounded-lg bg-slate-950/65 border border-blue-500/25 backdrop-blur-md">
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-[#5C728A]" aria-hidden="true" />
-          <span className="text-[#575752]">Unvisited</span>
+          <span className="w-3 h-3 rounded-full bg-blue-600 border border-blue-400" aria-hidden="true" />
+          <span className="text-slate-300">Unvisited</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-[#EA580C]" aria-hidden="true" />
-          <span className="text-[#1C1C1A] font-medium">Current</span>
+          <span className="w-3 h-3 rounded-full bg-orange-500" aria-hidden="true" />
+          <span className="text-slate-100 font-medium">Current</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-[#16A34A]" aria-hidden="true" />
-          <span className="text-[#1C1C1A] font-medium">Visited</span>
+          <span className="w-3 h-3 rounded-full bg-emerald-500" aria-hidden="true" />
+          <span className="text-slate-100 font-medium">Visited</span>
         </div>
       </div>
 
@@ -68,7 +68,7 @@ export default function GraphView2D({ step, onSelectNode }) {
                 y1={p.y}
                 x2={q.x}
                 y2={q.y}
-                stroke={isEdgeActive ? "#EA580C" : "#CCCCCC"}
+                stroke={isEdgeActive ? "#F97316" : "#475569"}
                 strokeWidth={isEdgeActive ? "3" : "2"}
                 className="transition-colors duration-200"
               />
@@ -80,15 +80,16 @@ export default function GraphView2D({ step, onSelectNode }) {
                     width="20"
                     height="18"
                     rx="3"
-                    fill="#FFFFFF"
-                    stroke="#DDDDD8"
+                    fill="#0F172A"
+                    stroke="#3B82F6"
+                    strokeOpacity="0.5"
                     strokeWidth="1"
                   />
                   <text
                     x={midX}
                     y={midY + 4}
                     textAnchor="middle"
-                    fill="#1C1C1A"
+                    fill="#F8FAFC"
                     fontSize="11"
                     fontWeight="600"
                     fontFamily="'IBM Plex Mono', monospace"
@@ -138,18 +139,18 @@ export default function GraphView2D({ step, onSelectNode }) {
       {/* Live Queue / Stack & Visited Order */}
       <div className="w-full max-w-lg mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {(isQueue || isStack) && (
-          <div className="p-2.5 bg-[#F7F7F5] border border-[#DDDDD8] rounded-[5px]">
+          <div className="p-2.5 bg-slate-950/75 backdrop-blur-md border border-blue-500/30 rounded-[6px]">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-semibold text-[#1C1C1A]">
+              <span className="text-xs font-semibold text-white">
                 {isQueue ? "Queue (FIFO)" : "Stack (LIFO)"}
               </span>
-              <span className="text-[11px] text-[#575752]">
+              <span className="text-[11px] text-slate-400">
                 {isQueue ? "Front → Back" : "Bottom → Top"}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5 min-h-[28px]">
               {(isQueue ? queue : stack).length === 0 ? (
-                <span className="text-xs text-[#8A8A83]">Empty</span>
+                <span className="text-xs text-slate-400">Empty</span>
               ) : (
                 (isQueue ? queue : stack).map((id, idx, arr) => {
                   const isNextOut = isQueue ? idx === 0 : idx === arr.length - 1;
@@ -158,8 +159,8 @@ export default function GraphView2D({ step, onSelectNode }) {
                       key={`${id}-${idx}`}
                       className={`px-2 py-0.5 text-xs font-mono font-semibold rounded-[4px] border ${
                         isNextOut
-                          ? "bg-[#2457D6] text-white border-[#2457D6]"
-                          : "bg-[#FFFFFF] text-[#1C1C1A] border-[#DDDDD8]"
+                          ? "bg-blue-600 text-white border-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.6)]"
+                          : "bg-slate-900 text-slate-200 border-blue-500/30"
                       }`}
                       title={isNextOut ? (isQueue ? "Next to dequeue" : "Top of stack (next to pop)") : undefined}
                     >
@@ -172,22 +173,22 @@ export default function GraphView2D({ step, onSelectNode }) {
           </div>
         )}
 
-        <div className="p-2.5 bg-[#F7F7F5] border border-[#DDDDD8] rounded-[5px]">
+        <div className="p-2.5 bg-slate-950/75 backdrop-blur-md border border-blue-500/30 rounded-[6px]">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-semibold text-[#1C1C1A]">Visited order</span>
-            <span className="text-[11px] text-[#575752]">{visited.length} nodes</span>
+            <span className="text-xs font-semibold text-white">Visited order</span>
+            <span className="text-[11px] text-slate-400">{visited.length} nodes</span>
           </div>
           <div className="flex flex-wrap items-center gap-1 min-h-[28px]">
             {visited.length === 0 ? (
-              <span className="text-xs text-[#8A8A83]">None yet</span>
+              <span className="text-xs text-slate-400">None yet</span>
             ) : (
               visited.map((id, idx) => (
                 <span key={`${id}-${idx}`} className="inline-flex items-center gap-1">
-                  <span className="px-2 py-0.5 text-xs font-mono font-semibold rounded-[4px] bg-[#16A34A]/15 text-[#15803D] border border-[#16A34A]/30">
+                  <span className="px-2 py-0.5 text-xs font-mono font-semibold rounded-[4px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                     {id}
                   </span>
                   {idx < visited.length - 1 && (
-                    <span className="text-xs text-[#8A8A83]">→</span>
+                    <span className="text-xs text-slate-400">→</span>
                   )}
                 </span>
               ))
@@ -197,10 +198,10 @@ export default function GraphView2D({ step, onSelectNode }) {
       </div>
 
       {hasDistances && (
-        <div className="w-full max-w-lg mt-2.5 p-2.5 bg-[#F7F7F5] border border-[#DDDDD8] rounded-[5px]">
+        <div className="w-full max-w-lg mt-2.5 p-2.5 bg-slate-950/75 backdrop-blur-md border border-blue-500/30 rounded-[6px]">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-semibold text-[#1C1C1A]">Shortest distances from start</span>
-            <span className="text-[11px] text-[#575752]">Node : Distance</span>
+            <span className="text-xs font-semibold text-white">Shortest distances from start</span>
+            <span className="text-[11px] text-slate-400">Node : Distance</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {Object.entries(distances).map(([id, d]) => (
@@ -208,10 +209,10 @@ export default function GraphView2D({ step, onSelectNode }) {
                 key={id}
                 className={`px-2 py-0.5 text-xs font-mono rounded-[4px] border ${
                   Number(id) === current
-                    ? "bg-[#EA580C]/15 text-[#C2410C] border-[#EA580C]/40 font-semibold"
+                    ? "bg-orange-500/20 text-orange-300 border-orange-400/50 font-semibold"
                     : visited.includes(Number(id))
-                    ? "bg-[#16A34A]/15 text-[#15803D] border-[#16A34A]/30 font-semibold"
-                    : "bg-[#FFFFFF] text-[#1C1C1A] border-[#DDDDD8]"
+                    ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/40 font-semibold"
+                    : "bg-slate-900 text-slate-200 border-blue-500/30"
                 }`}
               >
                 {id}: {d === Infinity ? "∞" : d}

@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
+import gsap from 'gsap'
 import Controls from './components/Controls'
 import useStepper from './hooks/useStepper'
 import InputPanel from './components/InputPanel'
@@ -37,6 +38,9 @@ const App = () => {
   const [predictMode, setPredictMode] = useState(false);
   const [predictFeedback, setPredictFeedback] = useState(null); // { ok: boolean, text: string } | null
   const [predictScore, setPredictScore] = useState({ correct: 0, total: 0 });
+
+  const rootRef = useRef(null);
+  const backdropRef = useRef(null);
 
   const algo = algorithms[selectedAlgo] || algorithms.bubbleSort;
   const algoA = algorithms[compareAlgoA] || algorithms.bubbleSort;
@@ -140,6 +144,27 @@ const App = () => {
       if (!bDone) compareStepper.togglePlay();
     }
   }, [compareTotal, comparePlaying, stepper, compareStepper]);
+
+  // GSAP initial entrance animation
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-gsap="header"]', {
+        y: -14,
+        opacity: 0,
+        duration: 0.45,
+        ease: 'power3.out',
+      });
+      gsap.from('[data-gsap="panel"]', {
+        y: 16,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform',
+      });
+    }, rootRef);
+    return () => ctx.revert();
+  }, []);
 
   // Clear prediction feedback whenever step changes
   useEffect(() => {
@@ -255,28 +280,40 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] text-[#1C1C1A] flex flex-col selection:bg-[#2457D6] selection:text-white">
+    <div ref={rootRef} className="relative min-h-screen bg-[#070B14] text-slate-100 flex flex-col selection:bg-blue-500 selection:text-white overflow-x-hidden">
+      {/* Full-screen background: Neon Anime Ruins at Midnight */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <img
+          src="/images/Neon%20Anime%20Ruins%20at%20Midnight.png"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover opacity-80"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#060913]/55 via-[#081024]/40 to-[#060913]/65" />
+      </div>
+
       {/* Top Navbar */}
-      <header className="border-b border-[#DDDDD8] bg-[#FFFFFF] sticky top-0 z-20">
-        <div className="max-w-[1366px] mx-auto px-4 h-12 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2457D6]" aria-hidden="true" />
-            <h1 className="text-sm sm:text-base font-semibold tracking-tight text-[#1C1C1A]">
+      <header data-gsap="header" className="relative z-20 border-b border-blue-500/40 bg-[#080E1E]/75 backdrop-blur-md sticky top-0">
+        <div className="w-[95vw] max-w-[1720px] mx-auto px-2 h-13 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="w-8 h-8 rounded-[6px] bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center shadow-[0_0_16px_rgba(59,130,246,0.65)] border border-blue-300/50 text-xs font-mono font-bold text-white">
+              &lt;/&gt;
+            </div>
+            <h1 className="text-base font-semibold tracking-tight text-white">
               DSA Visualizer
             </h1>
-            <span className="hidden md:inline text-xs text-[#6B6B65]">
-              · 2D & 3D algorithm study tool
-            </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             {/* Single vs Compare Mode Switcher */}
-            <div className="inline-flex p-0.5 bg-[#F7F7F5] rounded-[5px] border border-[#DDDDD8]">
+            <div className="inline-flex p-0.5 bg-slate-950/80 rounded-[6px] border border-blue-500/35">
               <button
                 type="button"
                 onClick={() => handleModeChange("single")}
-                className={`px-2.5 py-1 text-xs font-medium rounded-[4px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
-                  mode === "single" ? "bg-[#2457D6] text-white" : "text-[#575752] hover:text-[#1C1C1A]"
+                className={`px-2.5 py-1 text-xs font-medium rounded-[4px] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                  mode === "single"
+                    ? "bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.6)]"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
                 Single
@@ -284,8 +321,10 @@ const App = () => {
               <button
                 type="button"
                 onClick={() => handleModeChange("compare")}
-                className={`px-2.5 py-1 text-xs font-medium rounded-[4px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
-                  mode === "compare" ? "bg-[#2457D6] text-white" : "text-[#575752] hover:text-[#1C1C1A]"
+                className={`px-2.5 py-1 text-xs font-medium rounded-[4px] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                  mode === "compare"
+                    ? "bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.6)]"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
                 Compare
@@ -294,10 +333,10 @@ const App = () => {
 
             {mode === "single" && (
               <>
-                <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-[4px] text-xs font-medium bg-[#F7F7F5] border border-[#DDDDD8] text-[#1C1C1A]">
+                <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-[4px] text-xs font-medium bg-slate-900/80 border border-blue-500/35 text-slate-100">
                   {algo.name}
                 </span>
-                <span className="hidden sm:inline-block px-2 py-0.5 rounded-[4px] text-xs font-medium bg-[#2457D6]/10 text-[#2457D6] border border-[#2457D6]/20 capitalize">
+                <span className="hidden sm:inline-block px-2 py-0.5 rounded-[4px] text-xs font-medium bg-blue-500/15 text-blue-300 border border-blue-500/35 capitalize">
                   {algo.type}
                 </span>
               </>
@@ -306,10 +345,10 @@ const App = () => {
         </div>
       </header>
 
-      {/* Main Content Dashboard */}
-      <main className="flex-1 max-w-[1366px] w-full mx-auto px-4 py-4 flex flex-col lg:flex-row gap-4 lg:items-stretch">
+      {/* Main Content Dashboard (~95vw width, ~90vh height on desktop) */}
+      <main className="relative z-10 flex-1 w-[95vw] max-w-[1720px] mx-auto px-2 py-2.5 flex flex-col lg:flex-row gap-3 lg:min-h-[90vh] lg:items-stretch">
         {/* Left Sidebar: Controls & Input */}
-        <aside className="w-full lg:w-[300px] shrink-0 flex flex-col gap-3">
+        <aside data-gsap="panel" className="w-full lg:w-[320px] xl:w-[340px] shrink-0 flex flex-col gap-3">
           {mode === "single" ? (
             <InputPanel
               selectedAlgo={selectedAlgo}
@@ -330,52 +369,60 @@ const App = () => {
               onVisualize={handleVisualize}
             />
           ) : (
-            <div className="w-full p-4 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[6px] space-y-4">
+            <div className="relative w-full p-4 bg-[#080E1E]/65 backdrop-blur-md border border-blue-400/50 hover:border-blue-400/75 rounded-xl shadow-[0_0_26px_rgba(37,99,235,0.28)] space-y-4 overflow-hidden transition-colors">
+              <img
+                src="/images/algorithm-gojo-bg.png"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-top opacity-65 pointer-events-none select-none"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#070B18]/60 via-[#070B18]/70 to-[#070B18]/85 pointer-events-none" />
+              <div className="relative z-10 space-y-4">
               <div>
-                <label htmlFor="compare-algo-a" className="block text-xs font-semibold text-[#1C1C1A] mb-1.5">
+                <label htmlFor="compare-algo-a" className="block text-xs font-semibold text-slate-200 mb-1.5">
                   Algorithm A
                 </label>
                 <select
                   id="compare-algo-a"
                   value={compareAlgoA}
                   onChange={(e) => { setCompareAlgoA(e.target.value); setError(""); }}
-                  className="w-full px-3 py-2 bg-[#FFFFFF] text-[#1C1C1A] text-sm font-medium border border-[#DDDDD8] rounded-[4px] shadow-sm focus:outline-none focus:border-[#2457D6] cursor-pointer"
+                  className="w-full px-3 py-2 bg-slate-950/80 text-slate-100 text-sm font-medium border border-blue-500/40 rounded-[6px] focus:outline-none focus:border-blue-400 cursor-pointer"
                 >
                   {ARRAY_ALGOS.map(([k, a]) => (
-                    <option key={k} value={k}>{a.name}</option>
+                    <option key={k} value={k} className="bg-slate-950 text-slate-100">{a.name}</option>
                   ))}
                 </select>
               </div>
 
               <div>
-                <label htmlFor="compare-algo-b" className="block text-xs font-semibold text-[#1C1C1A] mb-1.5">
+                <label htmlFor="compare-algo-b" className="block text-xs font-semibold text-slate-200 mb-1.5">
                   Algorithm B
                 </label>
                 <select
                   id="compare-algo-b"
                   value={compareAlgoB}
                   onChange={(e) => { setCompareAlgoB(e.target.value); setError(""); }}
-                  className="w-full px-3 py-2 bg-[#FFFFFF] text-[#1C1C1A] text-sm font-medium border border-[#DDDDD8] rounded-[4px] shadow-sm focus:outline-none focus:border-[#2457D6] cursor-pointer"
+                  className="w-full px-3 py-2 bg-slate-950/80 text-slate-100 text-sm font-medium border border-blue-500/40 rounded-[6px] focus:outline-none focus:border-blue-400 cursor-pointer"
                 >
                   {ARRAY_ALGOS.map(([k, a]) => (
-                    <option key={k} value={k}>{a.name}</option>
+                    <option key={k} value={k} className="bg-slate-950 text-slate-100">{a.name}</option>
                   ))}
                 </select>
               </div>
 
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <label htmlFor="compare-array-input" className="text-xs font-semibold text-[#1C1C1A]">
+                  <label htmlFor="compare-array-input" className="text-xs font-semibold text-slate-200">
                     Shared array input
                   </label>
-                  <span className="text-xs text-[#575752]">Comma-separated</span>
+                  <span className="text-xs text-slate-400">Comma-separated</span>
                 </div>
                 <input
                   id="compare-array-input"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   placeholder="e.g. 9, 8, 7, 5, 4, 2, 1"
-                  className="w-full px-3 py-2 bg-[#FFFFFF] text-[#1C1C1A] font-mono text-sm border border-[#DDDDD8] rounded-[4px] focus:outline-none focus:border-[#2457D6]"
+                  className="w-full px-3 py-2 bg-slate-950/80 text-slate-100 font-mono text-sm border border-blue-500/40 rounded-[6px] focus:outline-none focus:border-blue-400"
                 />
                 <div className="flex flex-wrap gap-1.5 pt-0.5">
                   {COMPARE_PRESETS.map((p) => (
@@ -383,7 +430,7 @@ const App = () => {
                       key={p.label}
                       type="button"
                       onClick={() => setInputText(typeof p.val === "function" ? p.val() : p.val)}
-                      className="text-xs px-2 py-1 rounded-[4px] bg-[#F7F7F5] hover:bg-[#EAEAE6] text-[#1C1C1A] border border-[#DDDDD8] transition-colors cursor-pointer"
+                      className="text-xs px-2.5 py-1 rounded-[5px] bg-slate-900/80 hover:bg-blue-600/25 text-slate-200 border border-blue-500/30 transition-colors cursor-pointer"
                     >
                       {p.label}
                     </button>
@@ -392,8 +439,8 @@ const App = () => {
               </div>
 
               {(algoA.needsTarget || algoB.needsTarget) && (
-                <div className="p-3 bg-[#F7F7F5] rounded-[4px] border border-[#DDDDD8] space-y-1.5">
-                  <label htmlFor="compare-target-input" className="block text-xs font-semibold text-[#1C1C1A]">
+                <div className="p-3 bg-slate-950/60 rounded-[6px] border border-blue-500/30 space-y-1.5">
+                  <label htmlFor="compare-target-input" className="block text-xs font-semibold text-slate-200">
                     Target value
                   </label>
                   <input
@@ -401,7 +448,7 @@ const App = () => {
                     value={targetText}
                     onChange={(e) => setTargetText(e.target.value)}
                     placeholder="e.g. 9"
-                    className="w-full px-3 py-1.5 bg-[#FFFFFF] text-[#1C1C1A] font-mono text-sm border border-[#DDDDD8] rounded-[4px] focus:outline-none focus:border-[#2457D6]"
+                    className="w-full px-3 py-1.5 bg-slate-950 text-slate-100 font-mono text-sm border border-blue-500/40 rounded-[6px] focus:outline-none focus:border-blue-400"
                   />
                 </div>
               )}
@@ -409,10 +456,11 @@ const App = () => {
               <button
                 type="button"
                 onClick={handleVisualize}
-                className="w-full py-2.5 px-4 bg-[#2457D6] hover:bg-[#1D48B8] text-white font-semibold text-sm rounded-[5px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6]"
+                className="w-full py-2.5 px-4 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold text-sm rounded-[6px] shadow-[0_0_20px_rgba(59,130,246,0.55)] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
               >
                 Compare Side-by-Side
               </button>
+              </div>
             </div>
           )}
 
@@ -420,9 +468,9 @@ const App = () => {
           {error && (
             <div
               role="alert"
-              className="p-3 bg-[#FEF2F2] border border-[#FCA5A5] text-[#991B1B] rounded-[6px] text-xs font-medium flex items-start gap-2"
+              className="p-3 bg-red-950/85 backdrop-blur-md border border-red-500/60 text-red-200 rounded-xl text-xs font-medium flex items-start gap-2 shadow-[0_0_15px_rgba(239,68,68,0.25)]"
             >
-              <svg className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
               <span>{error}</span>
@@ -432,11 +480,12 @@ const App = () => {
 
         {/* Right Hero Stage */}
         {mode === "single" ? (
-          <section className="flex-1 min-w-0 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[6px] flex flex-col justify-between overflow-hidden">
+          <section data-gsap="panel" className="flex-1 min-w-0 bg-[#080E1E]/60 backdrop-blur-md border border-blue-400/50 hover:border-blue-400/70 rounded-xl shadow-[0_0_30px_rgba(37,99,235,0.26)] flex flex-col justify-between overflow-hidden transition-colors">
             {/* Stage Toolbar */}
-            <div className="px-4 py-2.5 border-b border-[#DDDDD8] flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF]">
-              <div className="text-sm font-semibold text-[#1C1C1A]">
-                {algo.name}
+            <div className="px-4 py-2.5 border-b border-blue-500/30 flex flex-wrap items-center justify-between gap-2 bg-slate-950/55">
+              <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                <span className="text-blue-400">▮</span>
+                <span>{algo.name}</span>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -446,10 +495,10 @@ const App = () => {
                     setPredictFeedback(null);
                     if (stepper.isPlaying) stepper.togglePlay();
                   }}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-[4px] border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-[5px] border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                     predictMode
-                      ? "bg-[#7C3AED] text-white border-[#7C3AED]"
-                      : "bg-[#F7F7F5] text-[#1C1C1A] border-[#DDDDD8] hover:bg-[#EAEAE6]"
+                      ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_12px_rgba(147,51,234,0.6)]"
+                      : "bg-slate-900/80 text-slate-200 border-blue-500/35 hover:bg-blue-600/20"
                   }`}
                   title="Pause and predict the next step by clicking on the visualization"
                 >
@@ -463,18 +512,18 @@ const App = () => {
 
             {/* Predict Mode Prompt Bar */}
             {predictMode && stepper.step && (
-              <div className="px-4 py-2 border-b border-[#DDDDD8] bg-[#F7F7F5] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="px-4 py-2 border-b border-blue-500/25 bg-slate-950/70 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-[4px] bg-[#7C3AED]/10 text-[#7C3AED] font-semibold">
+                  <span className="px-2 py-0.5 rounded-[4px] bg-purple-500/20 text-purple-300 border border-purple-400/30 font-semibold">
                     Quiz
                   </span>
-                  <span className="font-medium text-[#1C1C1A]">
+                  <span className="font-medium text-slate-100">
                     {prediction ? prediction.prompt : "End of algorithm reached — click Reset to try again."}
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   {predictFeedback && (
-                    <span className={`font-semibold ${predictFeedback.ok ? "text-[#16A34A]" : "text-[#DC2626]"}`}>
+                    <span className={`font-semibold ${predictFeedback.ok ? "text-emerald-400" : "text-rose-400"}`}>
                       {predictFeedback.text}
                     </span>
                   )}
@@ -482,38 +531,49 @@ const App = () => {
                     <button
                       type="button"
                       onClick={() => stepper.next()}
-                      className="px-2 py-0.5 rounded-[4px] bg-[#FFFFFF] border border-[#DDDDD8] hover:bg-[#EAEAE6] text-[#1C1C1A] font-medium cursor-pointer"
+                      className="px-2 py-0.5 rounded-[4px] bg-slate-900 border border-blue-500/40 hover:bg-blue-600/25 text-slate-100 font-medium cursor-pointer"
                     >
                       Reveal &amp; Next
                     </button>
                   )}
-                  <span className="font-mono text-[#575752]">
-                    Score: <strong className="text-[#1C1C1A]">{predictScore.correct}/{predictScore.total}</strong>
+                  <span className="font-mono text-slate-300">
+                    Score: <strong className="text-white">{predictScore.correct}/{predictScore.total}</strong>
                   </span>
                 </div>
               </div>
             )}
 
             {/* Central Visualizer Canvas + Synced Code Trace */}
-            <div className="flex-1 flex flex-col lg:flex-row min-h-[280px] lg:min-h-[380px] bg-[#FFFFFF]">
-              <div className="flex-1 min-w-0 flex items-center justify-center p-4">
-                {Visualizer && stepper.step ? (
-                  <Visualizer
-                    step={stepper.step}
-                    onSelectIndex={prediction?.kind === "index" ? handlePredictPick : undefined}
-                    onSelectNode={prediction?.kind === "node" ? handlePredictPick : undefined}
-                  />
-                ) : (
-                  <div className="text-center py-10 px-4 max-w-sm mx-auto space-y-1.5">
-                    <p className="text-sm font-semibold text-[#1C1C1A]">
-                      No active visualization
-                    </p>
-                    <p className="text-xs text-[#575752] leading-relaxed">
-                      Select an algorithm, adjust the input if needed, and click{" "}
-                      <span className="font-semibold text-[#2457D6]">Generate &amp; Run Visualization</span>.
-                    </p>
-                  </div>
-                )}
+            <div className="flex-1 flex flex-col lg:flex-row min-h-[380px] lg:min-h-[470px]">
+              <div className="relative flex-1 min-w-0 flex items-center justify-center p-4 overflow-hidden">
+                <img
+                  ref={backdropRef}
+                  src="/images/visualization-eren-bg.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-center opacity-70 pointer-events-none select-none"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#060B16]/70 via-[#060B16]/35 to-[#060B16]/55 pointer-events-none" />
+                <div className="relative z-10 w-full flex items-center justify-center">
+                  {Visualizer && stepper.step ? (
+                    <Visualizer
+                      step={stepper.step}
+                      onSelectIndex={prediction?.kind === "index" ? handlePredictPick : undefined}
+                      onSelectNode={prediction?.kind === "node" ? handlePredictPick : undefined}
+                    />
+                  ) : (
+                    <div className="text-center py-8 px-6 max-w-md mx-auto space-y-2 rounded-xl bg-[#070B14]/45 border border-blue-500/20 backdrop-blur-[2px]">
+                      <p className="text-lg font-semibold text-white drop-shadow">
+                        Ready to visualize {algo.name}
+                      </p>
+                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        Adjust your inputs on the left and click{" "}
+                        <span className="font-semibold text-blue-400">Generate &amp; Run Visualization</span>{" "}
+                        to watch the algorithm execute step by step.
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
 
               <CodePanel
@@ -523,7 +583,7 @@ const App = () => {
             </div>
 
             {/* Docked Step Info & Playback Controls */}
-            <div className="border-t border-[#DDDDD8] bg-[#F7F7F5] px-4 py-3 space-y-2.5">
+            <div className="border-t border-blue-500/30 bg-[#080E1E]/85 backdrop-blur-md px-4 py-3 space-y-2.5">
               <StepInfo
                 message={stepper.step?.message || ''}
                 current={stepper.total > 0 ? stepper.i + 1 : 0}
@@ -550,27 +610,27 @@ const App = () => {
             </div>
           </section>
         ) : (
-          <section className="flex-1 min-w-0 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[6px] flex flex-col justify-between overflow-hidden">
+          <section data-gsap="panel" className="flex-1 min-w-0 bg-[#0B1224]/70 backdrop-blur-xl border border-blue-500/45 rounded-xl shadow-[0_0_28px_rgba(37,99,235,0.2)] flex flex-col justify-between overflow-hidden">
             {/* Compare Stage Toolbar */}
-            <div className="px-4 py-2.5 border-b border-[#DDDDD8] flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF]">
-              <div className="text-sm font-semibold text-[#1C1C1A]">
+            <div className="px-4 py-2.5 border-b border-blue-500/30 flex flex-wrap items-center justify-between gap-2 bg-slate-950/55">
+              <div className="text-sm font-semibold text-white">
                 {algoA.name} vs {algoB.name}
               </div>
               {compareTotal > 0 && (
-                <div className="text-xs text-[#575752]">
-                  {algoA.name}: <span className="font-mono font-semibold text-[#1C1C1A]">{stepper.total}</span> steps ·{" "}
-                  {algoB.name}: <span className="font-mono font-semibold text-[#1C1C1A]">{compareStepper.total}</span> steps
+                <div className="text-xs text-slate-300">
+                  {algoA.name}: <span className="font-mono font-semibold text-white">{stepper.total}</span> steps ·{" "}
+                  {algoB.name}: <span className="font-mono font-semibold text-white">{compareStepper.total}</span> steps
                 </div>
               )}
             </div>
 
             {/* Side-by-Side Visualizers */}
             {compareTotal > 0 ? (
-              <div className="flex-1 grid grid-cols-1 xl:grid-cols-2 divide-y xl:divide-y-0 xl:divide-x divide-[#DDDDD8] bg-[#FFFFFF]">
+              <div className="flex-1 grid grid-cols-1 xl:grid-cols-2 divide-y xl:divide-y-0 xl:divide-x divide-blue-500/25 bg-[#080E1E]/60">
                 <div className="flex flex-col justify-between p-4 gap-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#1C1C1A]">{algoA.name}</span>
-                    <span className="text-xs font-mono text-[#575752]">{algoA.complexity?.time}</span>
+                    <span className="text-xs font-semibold text-white">{algoA.name}</span>
+                    <span className="text-xs font-mono text-blue-300">{algoA.complexity?.time}</span>
                   </div>
                   <div className="flex-1 flex items-center justify-center">
                     <ArrayView2D step={stepper.step} />
@@ -586,8 +646,8 @@ const App = () => {
 
                 <div className="flex flex-col justify-between p-4 gap-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#1C1C1A]">{algoB.name}</span>
-                    <span className="text-xs font-mono text-[#575752]">{algoB.complexity?.time}</span>
+                    <span className="text-xs font-semibold text-white">{algoB.name}</span>
+                    <span className="text-xs font-mono text-blue-300">{algoB.complexity?.time}</span>
                   </div>
                   <div className="flex-1 flex items-center justify-center">
                     <ArrayView2D step={compareStepper.step} />
@@ -602,21 +662,28 @@ const App = () => {
                 </div>
               </div>
             ) : (
-              <div className="flex-1 min-h-[280px] flex items-center justify-center p-4">
-                <div className="text-center py-10 px-4 max-w-sm mx-auto space-y-1.5">
-                  <p className="text-sm font-semibold text-[#1C1C1A]">
+              <div className="relative flex-1 min-h-[340px] flex items-center justify-center p-4 overflow-hidden">
+                <img
+                  src="/images/visualization-eren-bg.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-center opacity-60 pointer-events-none select-none"
+                />
+                <div className="absolute inset-0 bg-[#070B14]/50 pointer-events-none" />
+                <div className="relative z-10 text-center py-10 px-4 max-w-sm mx-auto space-y-1.5">
+                  <p className="text-sm font-semibold text-white">
                     Compare two algorithms side by side
                   </p>
-                  <p className="text-xs text-[#575752] leading-relaxed">
-                    Pick Algorithm A and Algorithm B, choose a shared array (try <span className="font-semibold text-[#1C1C1A]">Reversed</span>), and click{" "}
-                    <span className="font-semibold text-[#2457D6]">Compare Side-by-Side</span>.
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    Pick Algorithm A and Algorithm B, choose a shared array (try <span className="font-semibold text-white">Reversed</span>), and click{" "}
+                    <span className="font-semibold text-blue-400">Compare Side-by-Side</span>.
                   </p>
                 </div>
               </div>
             )}
 
             {/* Shared Playback Controls */}
-            <div className="border-t border-[#DDDDD8] bg-[#F7F7F5] px-4 py-3">
+            <div className="border-t border-blue-500/30 bg-[#080E1E]/85 px-4 py-3">
               <Controls
                 onPrev={() => { stepper.prev(); compareStepper.prev(); }}
                 onNext={() => { stepper.next(); compareStepper.next(); }}
