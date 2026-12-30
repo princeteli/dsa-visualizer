@@ -34,9 +34,10 @@ export function bfsSteps(graph = sampleGraph, start = 0) {
   const visited = [];       // jinko process kar liya
   const seen = new Set([start]); // jo queue me aa chuke hain (dobara na daalne ke liye)
   const queue = [start];
+  let comparisons = 0;
 
   const snap = (current, activeLine, message) =>
-    steps.push({ nodes, edges, visited: [...visited], current, queue: [...queue], activeLine, message });
+    steps.push({ nodes, edges, visited: [...visited], current, queue: [...queue], activeLine, stats: { comparisons, swaps: visited.length }, message });
 
   snap(null, 1, `Start: BFS, node ${start} se shuru. Queue: [${queue}]`);
 
@@ -46,6 +47,7 @@ export function bfsSteps(graph = sampleGraph, start = 0) {
     snap(node, 4, `Node ${node} nikala aur visit kiya. Queue: [${queue}]`);
 
     for (const nb of adj[node]) {
+      comparisons++;
       if (!seen.has(nb)) {
         seen.add(nb);
         queue.push(nb);

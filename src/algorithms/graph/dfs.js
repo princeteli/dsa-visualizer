@@ -33,9 +33,10 @@ export function dfsSteps(graph = sampleGraph, start = 0) {
   const visited = [];
   const seen = new Set();
   const stack = [start];
+  let comparisons = 0;
 
   const snap = (current, activeLine, message) =>
-    steps.push({ nodes, edges, visited: [...visited], current, stack: [...stack], activeLine, message });
+    steps.push({ nodes, edges, visited: [...visited], current, stack: [...stack], activeLine, stats: { comparisons, swaps: visited.length }, message });
 
   snap(null, 1, `Start: DFS, node ${start} se shuru. Stack: [${stack}]`);
 
@@ -53,6 +54,7 @@ export function dfsSteps(graph = sampleGraph, start = 0) {
     // push neighbors in reverse order so smaller node ids are processed first
     const neighbors = [...adj[node]].reverse();
     for (const nb of neighbors) {
+      comparisons++;
       if (!seen.has(nb)) {
         stack.push(nb);
         snap(node, 7, `Node ${node} ka padosi ${nb} stack me daala. Stack: [${stack}]`);

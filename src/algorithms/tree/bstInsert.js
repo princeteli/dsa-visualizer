@@ -28,16 +28,19 @@ function cloneTree(node) {
 export function bstInsertSteps(input) {
   const steps = [];
   let root = null;
+  let comparisons = 0;
+  let swaps = 0;
 
   const snap = (highlight, activeLine, message) =>
-    steps.push({ tree: cloneTree(root), highlight, activeLine, message });
+    steps.push({ tree: cloneTree(root), highlight, activeLine, stats: { comparisons, swaps }, message });
 
-  steps.push({ tree: null, highlight: null, activeLine: 0, message: "Start: BST Insert, tree abhi khali hai" });
+  steps.push({ tree: null, highlight: null, activeLine: 0, stats: { comparisons, swaps }, message: "Start: BST Insert, tree abhi khali hai" });
 
   for (const val of input) {
     // pehla element seedha root banta hai
     if (root === null) {
       root = { value: val, left: null, right: null };
+      swaps++;
       snap(val, 1, `${val} pehla element hai, to ye root ban gaya`);
       continue;
     }
@@ -46,6 +49,7 @@ export function bstInsertSteps(input) {
     let placed = false;
 
     while (!placed) {
+      comparisons++;
       snap(cur.value, 3, `${val} ko ${cur.value} se compare kar rahe hain`);
 
       if (val === cur.value) {
@@ -54,6 +58,7 @@ export function bstInsertSteps(input) {
       } else if (val < cur.value) {
         if (cur.left === null) {
           cur.left = { value: val, left: null, right: null };
+          swaps++;
           snap(val, 6, `${val} < ${cur.value}, left khali tha, yahan insert kiya`);
           placed = true;
         } else {
@@ -63,6 +68,7 @@ export function bstInsertSteps(input) {
       } else {
         if (cur.right === null) {
           cur.right = { value: val, left: null, right: null };
+          swaps++;
           snap(val, 9, `${val} > ${cur.value}, right khali tha, yahan insert kiya`);
           placed = true;
         } else {

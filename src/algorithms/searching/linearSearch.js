@@ -11,17 +11,21 @@ export const linearSearchCode = [
 
 export function linearSearchSteps(input, target) {
   const arr = [...input];
+  let comparisons = 0;
+  const swaps = 0;
   const steps = [
-    { array: [...arr], comparing: [], sorted: [], found: null, activeLine: 0, message: `Start: Linear Search, ${target} dhundh rahe hain` },
+    { array: [...arr], comparing: [], sorted: [], found: null, activeLine: 0, stats: { comparisons, swaps }, message: `Start: Linear Search, ${target} dhundh rahe hain` },
   ];
 
   for (let i = 0; i < arr.length; i++) {
+    comparisons++;
     steps.push({
       array: [...arr],
       comparing: [i],
       sorted: [],
       found: null,
       activeLine: 2,
+      stats: { comparisons, swaps },
       message: `Index ${i} pe ${arr[i]} hai, ${target} se compare kar rahe hain`,
     });
 
@@ -32,6 +36,7 @@ export function linearSearchSteps(input, target) {
         sorted: [],
         found: i,
         activeLine: 3,
+        stats: { comparisons, swaps },
         message: `Mil gaya! ${target} index ${i} pe hai`,
       });
       return steps;
@@ -44,6 +49,7 @@ export function linearSearchSteps(input, target) {
     sorted: [],
     found: null,
     activeLine: 6,
+    stats: { comparisons, swaps },
     message: `${target} array me nahi mila`,
   });
   return steps;
