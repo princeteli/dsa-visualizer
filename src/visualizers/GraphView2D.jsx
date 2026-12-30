@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function GraphView2D({ step }) {
+export default function GraphView2D({ step, onSelectNode }) {
   if (!step || !step.nodes) return null;
 
   const { nodes, edges, visited = [], current = null, queue, stack, distances } = step;
@@ -105,7 +105,11 @@ export default function GraphView2D({ step }) {
         {nodes.map((n) => {
           const theme = getNodeTheme(n.id);
           return (
-            <g key={n.id}>
+            <g
+              key={n.id}
+              onClick={onSelectNode ? () => onSelectNode(n.id) : undefined}
+              className={onSelectNode ? "cursor-pointer" : undefined}
+            >
               <circle
                 cx={n.x}
                 cy={n.y}

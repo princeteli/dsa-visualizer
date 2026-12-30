@@ -1,6 +1,6 @@
 import React from 'react'
 
-export default function ArrayView2D({ step }) {
+export default function ArrayView2D({ step, onSelectIndex }) {
   if (!step || !step.array) return null;
 
   const { array, comparing = [], sorted = [], found = null } = step;
@@ -69,7 +69,13 @@ export default function ArrayView2D({ step }) {
           const barHeight = Math.max((Math.abs(val) / max) * 180, 16);
 
           return (
-            <div key={idx} className="flex flex-col items-center flex-1 max-w-[48px]">
+            <div
+              key={idx}
+              onClick={onSelectIndex ? () => onSelectIndex(idx) : undefined}
+              className={`flex flex-col items-center flex-1 max-w-[48px] ${
+                onSelectIndex ? "cursor-pointer hover:opacity-85" : ""
+              }`}
+            >
               {/* Value Label */}
               <span className={`text-xs font-mono font-semibold mb-1.5 ${style.text}`}>
                 {val}

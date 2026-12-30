@@ -58,6 +58,7 @@ export default function useStepper() {
 
   return {
     step: steps[i],
+    nextStep: steps[i + 1] || null,
     i,
     total: steps.length,
     load,

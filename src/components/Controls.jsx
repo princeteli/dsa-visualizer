@@ -144,6 +144,13 @@ const Controls = ({
           </div>
         )}
       </div>
+
+      {/* Keyboard Shortcuts Hint */}
+      <div className="hidden sm:flex items-center justify-end gap-3 text-[11px] text-[#6B6B65]">
+        <span><kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[3px] font-mono text-[10px]">Space</kbd> Play/Pause</span>
+        <span><kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[3px] font-mono text-[10px]">←</kbd> <kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[3px] font-mono text-[10px]">→</kbd> Step</span>
+        <span><kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#DDDDD8] rounded-[3px] font-mono text-[10px]">R</kbd> Reset</span>
+      </div>
     </div>
   )
 }

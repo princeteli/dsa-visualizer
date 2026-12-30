@@ -8,7 +8,7 @@ function layout(node, depth, counter, list, parent) {
   layout(node.right, depth + 1, counter, list, node);
 }
 
-export default function TreeView2D({ step }) {
+export default function TreeView2D({ step, onSelectNode }) {
   if (!step || !step.tree) {
     return (
       <div className="flex items-center justify-center h-64 text-[#575752] text-sm">
@@ -57,7 +57,11 @@ export default function TreeView2D({ step }) {
           const fill = isFound ? "#7C3AED" : isHighlight ? "#EA580C" : "#5C728A";
           const stroke = isFound ? "#6D28D9" : isHighlight ? "#C2410C" : "#475A6E";
           return (
-            <g key={n.value}>
+            <g
+              key={n.value}
+              onClick={onSelectNode ? () => onSelectNode(n.value) : undefined}
+              className={onSelectNode ? "cursor-pointer" : undefined}
+            >
               <circle
                 cx={px(n)}
                 cy={py(n)}

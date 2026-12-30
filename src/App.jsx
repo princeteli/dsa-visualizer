@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import Controls from './components/Controls'
 import useStepper from './hooks/useStepper'
 import InputPanel from './components/InputPanel'
@@ -34,6 +34,9 @@ const App = () => {
   const [startNodeText, setStartNodeText] = useState("0");
   const [viewMode, setViewMode] = useState("2D");
   const [error, setError] = useState("");
+  const [predictMode, setPredictMode] = useState(false);
+  const [predictFeedback, setPredictFeedback] = useState(null); // { ok: boolean, text: string } | null
+  const [predictScore, setPredictScore] = useState({ correct: 0, total: 0 });
 
   const algo = algorithms[selectedAlgo] || algorithms.bubbleSort;
   const algoA = algorithms[compareAlgoA] || algorithms.bubbleSort;
@@ -57,6 +60,8 @@ const App = () => {
   };
 
   const handleVisualize = () => {
+    setPredictFeedback(null);
+    setPredictScore({ correct: 0, total: 0 });
     if (mode === "compare") {
       const parsed = parseArray(inputText);
       if (!parsed.ok) {
@@ -118,7 +123,7 @@ const App = () => {
   const compareCurrent = Math.max(stepper.i, compareStepper.i);
   const comparePlaying = stepper.isPlaying || compareStepper.isPlaying;
 
-  const handleCompareTogglePlay = () => {
+  const handleCompareTogglePlay = useCallback(() => {
     if (compareTotal === 0) return;
     if (comparePlaying) {
       if (stepper.isPlaying) stepper.togglePlay();
@@ -133,6 +138,119 @@ const App = () => {
     } else {
       if (!aDone) stepper.togglePlay();
       if (!bDone) compareStepper.togglePlay();
+    }
+  }, [compareTotal, comparePlaying, stepper, compareStepper]);
+
+  // Clear prediction feedback whenever step changes
+  useEffect(() => {
+    setPredictFeedback(null);
+  }, [stepper.i, selectedAlgo, mode]);
+
+  // Global Keyboard Shortcuts: Space (Play/Pause), ArrowLeft/Right (Prev/Next), R (Reset)
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
+        return;
+      }
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (mode === "compare") {
+          handleCompareTogglePlay();
+        } else {
+          stepper.togglePlay();
+        }
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        if (mode === "compare") {
+          stepper.next();
+          compareStepper.next();
+        } else {
+          stepper.next();
+        }
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (mode === "compare") {
+          stepper.prev();
+          compareStepper.prev();
+        } else {
+          stepper.prev();
+        }
+      } else if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        if (mode === "compare") {
+          stepper.reset();
+          compareStepper.reset();
+        } else {
+          stepper.reset();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mode, stepper, compareStepper, handleCompareTogglePlay]);
+
+  // Compute current prediction prompt & expected target(s) for Predict Mode
+  const getPredictionTarget = () => {
+    if (!predictMode || mode !== "single" || !stepper.step || !stepper.nextStep) return null;
+    const cur = stepper.step;
+    const nxt = stepper.nextStep;
+
+    if (algo.type === "array") {
+      if (nxt.found !== null && nxt.found !== undefined) {
+        return { prompt: "Click the bar that will be FOUND next.", expected: [nxt.found], kind: "index" };
+      }
+      if (nxt.comparing && nxt.comparing.length > 0) {
+        return { prompt: "Click an element that will be compared or moved next.", expected: nxt.comparing, kind: "index" };
+      }
+      return null;
+    }
+
+    if (algo.type === "graph") {
+      if (nxt.current !== null && nxt.current !== undefined && nxt.current !== cur.current) {
+        return { prompt: "Click the node that will become CURRENT next.", expected: [nxt.current], kind: "node" };
+      }
+      if (nxt.visited && nxt.visited.length > (cur.visited?.length || 0)) {
+        return { prompt: "Click the node that will be VISITED next.", expected: [nxt.visited[nxt.visited.length - 1]], kind: "node" };
+      }
+      if (nxt.queue && nxt.queue.length > (cur.queue?.length || 0)) {
+        return { prompt: "Click the neighbor that will be added to the QUEUE next.", expected: [nxt.queue[nxt.queue.length - 1]], kind: "node" };
+      }
+      if (nxt.stack && nxt.stack.length > (cur.stack?.length || 0)) {
+        return { prompt: "Click the neighbor that will be pushed to the STACK next.", expected: [nxt.stack[nxt.stack.length - 1]], kind: "node" };
+      }
+      return null;
+    }
+
+    if (algo.type === "tree") {
+      const targetVal = nxt.found ?? nxt.highlight;
+      if (targetVal !== null && targetVal !== undefined) {
+        return { prompt: "Click the tree node that will be visited / highlighted next.", expected: [targetVal], kind: "node" };
+      }
+      return null;
+    }
+
+    return null;
+  };
+
+  const prediction = getPredictionTarget();
+
+  const handlePredictPick = (value) => {
+    if (!prediction) return;
+    const isCorrect = prediction.expected.includes(value);
+    setPredictScore((s) => ({
+      correct: s.correct + (isCorrect ? 1 : 0),
+      total: s.total + 1,
+    }));
+    if (isCorrect) {
+      setPredictFeedback({ ok: true, text: "Correct! Advancing to next step..." });
+      setTimeout(() => {
+        stepper.next();
+      }, 450);
+    } else {
+      setPredictFeedback({ ok: false, text: "Not quite — try clicking another element or click Reveal & Next." });
     }
   };
 
@@ -320,16 +438,71 @@ const App = () => {
               <div className="text-sm font-semibold text-[#1C1C1A]">
                 {algo.name}
               </div>
-              {algo?.type === "array" && (
-                <ViewToggle viewMode={viewMode} onChange={setViewMode} />
-              )}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPredictMode((v) => !v);
+                    setPredictFeedback(null);
+                    if (stepper.isPlaying) stepper.togglePlay();
+                  }}
+                  className={`px-2.5 py-1 text-xs font-medium rounded-[4px] border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6] ${
+                    predictMode
+                      ? "bg-[#7C3AED] text-white border-[#7C3AED]"
+                      : "bg-[#F7F7F5] text-[#1C1C1A] border-[#DDDDD8] hover:bg-[#EAEAE6]"
+                  }`}
+                  title="Pause and predict the next step by clicking on the visualization"
+                >
+                  {predictMode ? "Predict Mode: On" : "Predict Mode"}
+                </button>
+                {algo?.type === "array" && (
+                  <ViewToggle viewMode={viewMode} onChange={setViewMode} />
+                )}
+              </div>
             </div>
+
+            {/* Predict Mode Prompt Bar */}
+            {predictMode && stepper.step && (
+              <div className="px-4 py-2 border-b border-[#DDDDD8] bg-[#F7F7F5] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-[4px] bg-[#7C3AED]/10 text-[#7C3AED] font-semibold">
+                    Quiz
+                  </span>
+                  <span className="font-medium text-[#1C1C1A]">
+                    {prediction ? prediction.prompt : "End of algorithm reached — click Reset to try again."}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  {predictFeedback && (
+                    <span className={`font-semibold ${predictFeedback.ok ? "text-[#16A34A]" : "text-[#DC2626]"}`}>
+                      {predictFeedback.text}
+                    </span>
+                  )}
+                  {prediction && !predictFeedback?.ok && (
+                    <button
+                      type="button"
+                      onClick={() => stepper.next()}
+                      className="px-2 py-0.5 rounded-[4px] bg-[#FFFFFF] border border-[#DDDDD8] hover:bg-[#EAEAE6] text-[#1C1C1A] font-medium cursor-pointer"
+                    >
+                      Reveal &amp; Next
+                    </button>
+                  )}
+                  <span className="font-mono text-[#575752]">
+                    Score: <strong className="text-[#1C1C1A]">{predictScore.correct}/{predictScore.total}</strong>
+                  </span>
+                </div>
+              </div>
+            )}
 
             {/* Central Visualizer Canvas + Synced Code Trace */}
             <div className="flex-1 flex flex-col lg:flex-row min-h-[280px] lg:min-h-[380px] bg-[#FFFFFF]">
               <div className="flex-1 min-w-0 flex items-center justify-center p-4">
                 {Visualizer && stepper.step ? (
-                  <Visualizer step={stepper.step} />
+                  <Visualizer
+                    step={stepper.step}
+                    onSelectIndex={prediction?.kind === "index" ? handlePredictPick : undefined}
+                    onSelectNode={prediction?.kind === "node" ? handlePredictPick : undefined}
+                  />
                 ) : (
                   <div className="text-center py-10 px-4 max-w-sm mx-auto space-y-1.5">
                     <p className="text-sm font-semibold text-[#1C1C1A]">
