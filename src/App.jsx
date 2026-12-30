@@ -4,6 +4,7 @@ import useStepper from './hooks/useStepper'
 import InputPanel from './components/InputPanel'
 import StepInfo from './components/StepInfo'
 import ViewToggle from './components/ViewToggle'
+import CodePanel from './components/CodePanel'
 import { algorithms } from "./algorithms";
 import { parseArray } from "./utils/parseInput";
 import { visualizers } from "./visualizers";
@@ -127,21 +128,28 @@ const App = () => {
             )}
           </div>
 
-          {/* Central Visualizer Canvas */}
-          <div className="flex-1 min-h-[280px] lg:min-h-[380px] flex items-center justify-center p-4 bg-[#FFFFFF]">
-            {Visualizer && stepper.step ? (
-              <Visualizer step={stepper.step} />
-            ) : (
-              <div className="text-center py-10 px-4 max-w-sm mx-auto space-y-1.5">
-                <p className="text-sm font-semibold text-[#1C1C1A]">
-                  No active visualization
-                </p>
-                <p className="text-xs text-[#575752] leading-relaxed">
-                  Select an algorithm, adjust the input if needed, and click{" "}
-                  <span className="font-semibold text-[#2457D6]">Generate &amp; Run Visualization</span>.
-                </p>
-              </div>
-            )}
+          {/* Central Visualizer Canvas + Synced Code Trace */}
+          <div className="flex-1 flex flex-col lg:flex-row min-h-[280px] lg:min-h-[380px] bg-[#FFFFFF]">
+            <div className="flex-1 min-w-0 flex items-center justify-center p-4">
+              {Visualizer && stepper.step ? (
+                <Visualizer step={stepper.step} />
+              ) : (
+                <div className="text-center py-10 px-4 max-w-sm mx-auto space-y-1.5">
+                  <p className="text-sm font-semibold text-[#1C1C1A]">
+                    No active visualization
+                  </p>
+                  <p className="text-xs text-[#575752] leading-relaxed">
+                    Select an algorithm, adjust the input if needed, and click{" "}
+                    <span className="font-semibold text-[#2457D6]">Generate &amp; Run Visualization</span>.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <CodePanel
+              code={algo.code || []}
+              activeLine={stepper.step?.activeLine ?? null}
+            />
           </div>
 
           {/* Docked Step Info & Playback Controls */}

@@ -1,3 +1,20 @@
+export const bstInsertCode = [
+  "function bstInsert(root, val) {",
+  "  if (!root) return new Node(val);",
+  "  let cur = root;",
+  "  while (true) {",
+  "    if (val === cur.value) return root;",
+  "    if (val < cur.value) {",
+  "      if (!cur.left) { cur.left = new Node(val); break; }",
+  "      cur = cur.left;",
+  "    } else {",
+  "      if (!cur.right) { cur.right = new Node(val); break; }",
+  "      cur = cur.right;",
+  "    }",
+  "  }",
+  "}",
+];
+
 // tree ka deep copy, taaki har step ka apna alag tree rahe
 function cloneTree(node) {
   if (!node) return null;
@@ -12,16 +29,16 @@ export function bstInsertSteps(input) {
   const steps = [];
   let root = null;
 
-  const snap = (highlight, message) =>
-    steps.push({ tree: cloneTree(root), highlight, message });
+  const snap = (highlight, activeLine, message) =>
+    steps.push({ tree: cloneTree(root), highlight, activeLine, message });
 
-  steps.push({ tree: null, highlight: null, message: "Start: BST Insert, tree abhi khali hai" });
+  steps.push({ tree: null, highlight: null, activeLine: 0, message: "Start: BST Insert, tree abhi khali hai" });
 
   for (const val of input) {
     // pehla element seedha root banta hai
     if (root === null) {
       root = { value: val, left: null, right: null };
-      snap(val, `${val} pehla element hai, to ye root ban gaya`);
+      snap(val, 1, `${val} pehla element hai, to ye root ban gaya`);
       continue;
     }
 
@@ -29,33 +46,33 @@ export function bstInsertSteps(input) {
     let placed = false;
 
     while (!placed) {
-      snap(cur.value, `${val} ko ${cur.value} se compare kar rahe hain`);
+      snap(cur.value, 3, `${val} ko ${cur.value} se compare kar rahe hain`);
 
       if (val === cur.value) {
-        snap(cur.value, `${val} pehle se tree me hai, duplicate skip kiya`);
+        snap(cur.value, 4, `${val} pehle se tree me hai, duplicate skip kiya`);
         placed = true; // loop band karne ke liye
       } else if (val < cur.value) {
         if (cur.left === null) {
           cur.left = { value: val, left: null, right: null };
-          snap(val, `${val} < ${cur.value}, left khali tha, yahan insert kiya`);
+          snap(val, 6, `${val} < ${cur.value}, left khali tha, yahan insert kiya`);
           placed = true;
         } else {
-          snap(cur.value, `${val} < ${cur.value}, to left me jaao`);
+          snap(cur.value, 7, `${val} < ${cur.value}, to left me jaao`);
           cur = cur.left;
         }
       } else {
         if (cur.right === null) {
           cur.right = { value: val, left: null, right: null };
-          snap(val, `${val} > ${cur.value}, right khali tha, yahan insert kiya`);
+          snap(val, 9, `${val} > ${cur.value}, right khali tha, yahan insert kiya`);
           placed = true;
         } else {
-          snap(cur.value, `${val} > ${cur.value}, to right me jaao`);
+          snap(cur.value, 10, `${val} > ${cur.value}, to right me jaao`);
           cur = cur.right;
         }
       }
     }
   }
 
-  snap(null, "Done! Saare numbers BST me insert ho gaye");
+  snap(null, 13, "Done! Saare numbers BST me insert ho gaye");
   return steps;
 }

@@ -1,7 +1,19 @@
+export const bubbleSortCode = [
+  "function bubbleSort(arr) {",
+  "  for (let i = 0; i < n - 1; i++) {",
+  "    for (let j = 0; j < n - i - 1; j++) {",
+  "      if (arr[j] > arr[j + 1]) {",
+  "        swap(arr[j], arr[j + 1]);",
+  "      }",
+  "    }",
+  "  }",
+  "}",
+];
+
 export function bubbleSortSteps(input) {
   const arr = [...input];
   const n = arr.length;
-  const steps = [{ array: [...arr], comparing: [], sorted: [], message: "Start: Bubble Sort" }];
+  const steps = [{ array: [...arr], comparing: [], sorted: [], activeLine: 0, message: "Start: Bubble Sort" }];
 
   for (let i = 0; i < n - 1; i++) {
     // pichle i elements already apni jagah pe hain (end me)
@@ -12,6 +24,7 @@ export function bubbleSortSteps(input) {
         array: [...arr],
         comparing: [j, j + 1],
         sorted: sortedNow,
+        activeLine: 3,
         message: `${arr[j]} aur ${arr[j + 1]} compare kar rahe hain`,
       });
 
@@ -21,6 +34,7 @@ export function bubbleSortSteps(input) {
           array: [...arr],
           comparing: [j, j + 1],
           sorted: sortedNow,
+          activeLine: 4,
           message: `${arr[j + 1]} bada tha, swap kiya`,
         });
       }
@@ -31,6 +45,7 @@ export function bubbleSortSteps(input) {
     array: [...arr],
     comparing: [],
     sorted: arr.map((_, k) => k),
+    activeLine: 8,
     message: "Sorted! Poora array sort ho gaya",
   });
   return steps;

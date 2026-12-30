@@ -1,3 +1,16 @@
+export const binarySearchCode = [
+  "function binarySearch(arr, target) {",
+  "  let lo = 0, hi = arr.length - 1;",
+  "  while (lo <= hi) {",
+  "    let mid = Math.floor((lo + hi) / 2);",
+  "    if (arr[mid] === target) return mid;",
+  "    if (arr[mid] < target) lo = mid + 1;",
+  "    else hi = mid - 1;",
+  "  }",
+  "  return -1;",
+  "}",
+];
+
 export function binarySearchSteps(input, target) {
   const arr = [...input];
   const n = arr.length;
@@ -12,6 +25,7 @@ export function binarySearchSteps(input, target) {
     comparing: [],
     sorted: [],
     found: null,
+    activeLine: 1,
     message: `Start: Binary Search, ${target} dhundh rahe hain (array sorted hona chahiye)`,
   });
 
@@ -26,6 +40,7 @@ export function binarySearchSteps(input, target) {
       comparing: [mid],
       sorted: outside(lo, hi),
       found: null,
+      activeLine: 3,
       message: `Range [${lo}..${hi}], mid = ${mid}, value ${arr[mid]} ko ${target} se compare kar rahe hain`,
     });
 
@@ -35,6 +50,7 @@ export function binarySearchSteps(input, target) {
         comparing: [],
         sorted: [],
         found: mid,
+        activeLine: 4,
         message: `Mil gaya! ${target} index ${mid} pe hai`,
       });
       return steps;
@@ -46,6 +62,7 @@ export function binarySearchSteps(input, target) {
         comparing: [mid],
         sorted: outside(lo, hi),
         found: null,
+        activeLine: 5,
         message: `${arr[mid]} chhota hai ${target} se, to left half chhod do (lo = ${mid + 1})`,
       });
       lo = mid + 1;
@@ -55,6 +72,7 @@ export function binarySearchSteps(input, target) {
         comparing: [mid],
         sorted: outside(lo, hi),
         found: null,
+        activeLine: 6,
         message: `${arr[mid]} bada hai ${target} se, to right half chhod do (hi = ${mid - 1})`,
       });
       hi = mid - 1;
@@ -66,6 +84,7 @@ export function binarySearchSteps(input, target) {
     comparing: [],
     sorted: [],
     found: null,
+    activeLine: 8,
     message: `${target} array me nahi mila`,
   });
   return steps;
