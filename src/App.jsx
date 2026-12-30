@@ -45,8 +45,7 @@ const App = () => {
     algo.type === "graph" ? "Visits" : algo.type === "tree" ? "Inserts" : "Swaps / Shifts";
 
   const runArrayAlgo = (targetAlgo, baseArr, target) => {
-    const arr = targetAlgo.sortFirst ? [...baseArr].sort((a, b) => a - b) : baseArr;
-    return targetAlgo.needsTarget ? targetAlgo.run(arr, target) : targetAlgo.run(arr);
+    return targetAlgo.needsTarget ? targetAlgo.run(baseArr, target) : targetAlgo.run(baseArr);
   };
 
   const handleModeChange = (nextMode) => {
@@ -98,10 +97,7 @@ const App = () => {
       return;
     }
 
-    let arr = parsed.value;
-    if (algo.sortFirst) {
-      arr = [...arr].sort((a, b) => a - b);
-    }
+    const arr = parsed.value;
 
     if (algo.needsTarget) {
       const target = Number(targetText);

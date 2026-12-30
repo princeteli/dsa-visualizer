@@ -183,7 +183,11 @@ const InputPanel = ({
             placeholder="e.g. 9"
             className="w-full px-3 py-1.5 bg-[#FFFFFF] text-[#1C1C1A] font-mono text-sm border border-[#DDDDD8] rounded-[4px] focus:outline-none focus:border-[#2457D6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457D6]"
           />
-          <p className="text-xs text-[#575752]">Specify the number to search for.</p>
+          <p className="text-xs text-[#575752]">
+            {selectedAlgo === "binarySearch"
+              ? "Requires a sorted array — unsorted input will be sorted visibly first."
+              : "Specify the number to search for."}
+          </p>
         </div>
       )}
 

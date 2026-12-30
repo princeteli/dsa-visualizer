@@ -12,7 +12,8 @@ export const binarySearchCode = [
 ];
 
 export function binarySearchSteps(input, target) {
-  const arr = [...input];
+  const isAlreadySorted = input.every((v, idx) => idx === 0 || input[idx - 1] <= v);
+  const arr = isAlreadySorted ? [...input] : [...input].sort((a, b) => a - b);
   const n = arr.length;
   const steps = [];
   let comparisons = 0;
@@ -22,15 +23,36 @@ export function binarySearchSteps(input, target) {
   const outside = (lo, hi) =>
     arr.map((_, k) => k).filter((k) => k < lo || k > hi);
 
-  steps.push({
-    array: [...arr],
-    comparing: [],
-    sorted: [],
-    found: null,
-    activeLine: 1,
-    stats: { comparisons, swaps },
-    message: `Start: Binary Search, ${target} dhundh rahe hain (array sorted hona chahiye)`,
-  });
+  if (!isAlreadySorted) {
+    steps.push({
+      array: [...input],
+      comparing: [],
+      sorted: [],
+      found: null,
+      activeLine: 0,
+      stats: { comparisons, swaps },
+      message: `Input [${input.join(", ")}] unsorted tha — Binary Search ke liye pehle sort kar rahe hain`,
+    });
+    steps.push({
+      array: [...arr],
+      comparing: [],
+      sorted: arr.map((_, k) => k),
+      found: null,
+      activeLine: 1,
+      stats: { comparisons, swaps },
+      message: `Array sort ho gaya: [${arr.join(", ")}] (indexes ab sorted order me hain)`,
+    });
+  } else {
+    steps.push({
+      array: [...arr],
+      comparing: [],
+      sorted: [],
+      found: null,
+      activeLine: 1,
+      stats: { comparisons, swaps },
+      message: `Start: Binary Search, ${target} dhundh rahe hain`,
+    });
+  }
 
   let lo = 0;
   let hi = n - 1;
